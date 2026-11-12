@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../theme.dart';
+import '../widgets.dart';
 
 const kBreathingTotal = Duration(seconds: 60);
 
@@ -17,7 +21,8 @@ class BreathingScreen extends StatefulWidget {
 }
 
 class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: kBreathingTotal)
+  // A timer, not decoration: preserve keeps Remove animations from shrinking the 60 s exercise to 3 s.
+  late final _c = AnimationController(vsync: this, duration: kBreathingTotal, animationBehavior: AnimationBehavior.preserve)
     ..addStatusListener((s) {
       if (s == AnimationStatus.completed) _finish();
     })
@@ -33,35 +38,69 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      body: SafeArea(
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (context, _) {
-            final sec = _c.value * kBreathingTotal.inSeconds;
-            final (label, scale) = breathPhase(sec);
-            final left = kBreathingTotal.inSeconds - sec.floor();
-            return Column(
-              children: [
-                const Spacer(),
-                Center(
-                  child: Container(
-                    width: 260 * scale,
-                    height: 260 * scale,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: scheme.primaryContainer),
-                  ),
+    final s = Theme.of(context).colorScheme, t = Theme.of(context).textTheme;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light, // always the night scheme, whatever the phone's theme
+      child: Scaffold(
+        body: SafeArea(
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) {
+              final sec = _c.value * kBreathingTotal.inSeconds;
+              final (label, scale) = breathPhase(sec);
+              // Blinds open on the in-breath and close on the out-breath. With Remove animations on,
+              // they cut between three phase states instead; the phase text carries the guidance.
+              final open = MediaQuery.disableAnimationsOf(context)
+                  ? switch (label) {
+                      'Breathe in' => 0.5,
+                      'Hold' => 1.0,
+                      _ => 0.0,
+                    }
+                  : (scale - 0.5) * 2;
+              final left = kBreathingTotal.inSeconds - sec.floor();
+              return SizedBox(
+                width: double.infinity,
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    ExcludeSemantics(
+                      child: Container(
+                        width: 240,
+                        height: 300,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: s.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        child: Blinds(
+                          bands: const [(0, 1)],
+                          slats: 9,
+                          height: 300,
+                          // Capped below fully open and full amber: slats stay readable and the peak stays soft in the dark.
+                          open: 0.12 + 0.68 * open,
+                          lit: Color.lerp(s.primaryContainer, s.primary, 0.85 * open),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 40),
+                    Text(label, style: t.headlineMedium, semanticsLabel: label),
+                    const SizedBox(height: 8),
+                    Text(
+                      '$left s',
+                      style: t.bodyLarge!.copyWith(color: s.onSurfaceVariant, fontFeatures: tabular),
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      style: TextButton.styleFrom(foregroundColor: s.onSurfaceVariant),
+                      onPressed: _finish,
+                      child: const Text('Skip'),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                 ),
-                const SizedBox(height: 32),
-                Text(label, style: Theme.of(context).textTheme.headlineMedium, semanticsLabel: label),
-                const SizedBox(height: 8),
-                Text('$left s', style: Theme.of(context).textTheme.bodyLarge),
-                const Spacer(),
-                TextButton(onPressed: _finish, child: const Text('Skip')),
-                const SizedBox(height: 16),
-              ],
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

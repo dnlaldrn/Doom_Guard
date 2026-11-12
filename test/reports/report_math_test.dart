@@ -1,4 +1,5 @@
 import 'package:doomtrack/reports/report_math.dart';
+import 'package:doomtrack/settings/settings.dart';
 import 'package:doomtrack/tracking/session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,6 +22,14 @@ void main() {
     final s = [sessAt(DateTime(2026, 11, 5, 22, 30), DateTime(2026, 11, 5, 23, 30))];
     expect(secondsInWindow(s, DateTime(2026, 11, 5, 23).millisecondsSinceEpoch, DateTime(2026, 11, 6, 6).millisecondsSinceEpoch),
         1800);
+  });
+  test('bedtime seconds per day split at midnight, daytime excluded', () {
+    // bedtime 23:00–06:00; 23:30–00:30 spans midnight, 12:00–12:30 is daytime
+    final s = [
+      sessAt(DateTime(2026, 11, 5, 23, 30), DateTime(2026, 11, 6, 0, 30)),
+      sessAt(DateTime(2026, 11, 6, 12), DateTime(2026, 11, 6, 12, 30)),
+    ];
+    expect(bedtimeSecondsPerDay(s, DateTime(2026, 11, 5), 2, const Bedtime(23 * 60, 6 * 60)), [1800, 1800]);
   });
   test('topApps sums per app and sorts', () {
     final r = topApps([sessMs(0, 60000), sessMs(100000, 160000), sessMs(0, 100000, 'TT')]);

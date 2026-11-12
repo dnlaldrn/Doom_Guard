@@ -9,6 +9,7 @@ import 'screens/debug_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/settings_screen.dart';
+import 'theme.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -34,15 +35,16 @@ class DoomTrackApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'DoomTrack',
         navigatorKey: navigatorKey,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo),
-        darkTheme: ThemeData(colorSchemeSeed: Colors.indigo, brightness: Brightness.dark),
+        theme: sodiumTheme(Brightness.light),
+        darkTheme: sodiumTheme(Brightness.dark),
         initialRoute: initialRoute,
         routes: {
           '/onboarding': (_) => const OnboardingScreen(),
           '/home': (_) => const HomeScreen(),
           '/settings': (_) => const SettingsScreen(),
-          '/breathing': (_) => const BreathingScreen(),
-          '/activities': (_) => const ActivitiesScreen(),
+          // The nudge flow happens in a dark room, so it always uses the night scheme.
+          '/breathing': (_) => Theme(data: sodiumTheme(Brightness.dark), child: const BreathingScreen()),
+          '/activities': (_) => Theme(data: sodiumTheme(Brightness.dark), child: const ActivitiesScreen()),
           '/debug': (_) => const DebugScreen(),
         },
       );

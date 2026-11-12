@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import '../settings/settings.dart';
@@ -63,11 +65,19 @@ Future<void> startWatcher() async {
       allowWakeLock: false, // scrolling keeps the screen (and CPU) on; a 24/7 lock only drains battery
     ),
   );
-  if (await FlutterForegroundTask.isRunningService) return;
+  if (await FlutterForegroundTask.isRunningService) {
+    // A running (or boot-restarted) service keeps the icon it started with; refresh it so updates reach existing installs.
+    await FlutterForegroundTask.updateService(notificationIcon: _watcherIcon);
+    return;
+  }
   await FlutterForegroundTask.startService(
     serviceTypes: [ForegroundServiceTypes.specialUse],
     notificationTitle: 'DoomTrack bedtime watcher',
     notificationText: 'Watching for late-night scrolling',
+    notificationIcon: _watcherIcon,
     callback: _startCallback,
   );
 }
+
+// Warm ash, not amber: the watcher is ambient, the nudge is the one lit moment.
+const _watcherIcon = NotificationIcon(metaDataName: 'com.doomtrack.doomtrack.WATCHER_ICON', backgroundColor: Color(0xFF77706A));

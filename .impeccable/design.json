@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-13T00:00:00Z",
+  "title": "Design System: DoomTrack",
+  "extensions": {
+    "colorMeta": {
+      "night-sodium": { "role": "primary", "displayName": "Sodium Amber", "canonical": "#FFA62B", "tonalRamp": ["#2A1600", "#4A2E0A", "#7A4500", "#9A4B00", "#D47E12", "#FFA62B", "#FFDDB3", "#FFF1E0"] },
+      "day-burnt-sodium": { "role": "primary", "displayName": "Burnt Sodium", "canonical": "#9A4B00", "tonalRamp": ["#2A1600", "#351000", "#4A2E0A", "#9A4B00", "#D47E12", "#FFA62B", "#FFDCBD", "#FFF1E0"] },
+      "night-ash": { "role": "secondary", "displayName": "Warm Ash", "canonical": "#77706A", "tonalRamp": ["#120D09", "#33251A", "#4F453C", "#77706A", "#857D75", "#B9AB99", "#E3DCD4", "#F3E7D7"] },
+      "night-streetlight-blue": { "role": "tertiary", "displayName": "Streetlight Blue (error roles)", "canonical": "#8FBAFF", "tonalRamp": ["#0A1A33", "#0E2A5C", "#15202F", "#2F5DA8", "#5A88D6", "#8FBAFF", "#D6E4FF", "#DCE6F7"] },
+      "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#120D09", "tonalRamp": ["#0D0906", "#120D09", "#1A130D", "#22180F", "#2A1E14", "#33251A", "#4A3626", "#948676"] },
+      "day-concrete": { "role": "neutral", "displayName": "Concrete", "canonical": "#F2F0ED", "tonalRamp": ["#675C52", "#C9C1B8", "#D6D0C9", "#DFDAD4", "#E6E2DD", "#ECE9E5", "#F2F0ED", "#FFFFFF"] },
+      "night-ink": { "role": "neutral", "displayName": "Ink (onSurface)", "canonical": "#F3E7D7" },
+      "night-ink-dim": { "role": "neutral", "displayName": "Dim Ink (onSurfaceVariant)", "canonical": "#B9AB99" },
+      "night-ink-faint": { "role": "neutral", "displayName": "Faint Ink (outline)", "canonical": "#948676" }
+    },
+    "typographyMeta": {
+      "display-total": { "displayName": "Display (today's total)", "purpose": "Only Home's total: M3 displayLarge at weight 300 with tabular figures." },
+      "headline-medium": { "displayName": "Headline", "purpose": "Onboarding welcome; breathing phase label." },
+      "title-large": { "displayName": "Title Large", "purpose": "The amber after-bedtime figure in Home's headline sentence." },
+      "title-medium": { "displayName": "Title", "purpose": "Section headings, card titles, list titles, Settings time values." },
+      "body-large": { "displayName": "Body", "purpose": "List content, app names and durations, explanations." },
+      "label-medium": { "displayName": "Label", "purpose": "Blinds ticks, chart legend and day initials, in faint or dim ink." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "breath-in", "value": "4s linear", "purpose": "Breathing blinds open from 12% to 80% while lit colour blends from Ember towards Sodium Amber." },
+      { "name": "breath-hold", "value": "4s", "purpose": "Blinds held open." },
+      { "name": "breath-out", "value": "6s linear", "purpose": "Blinds close." },
+      { "name": "breathing-total", "value": "60s", "purpose": "Timer, preserved under Remove animations; blinds cut between three phase states instead of animating." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button (night)",
+      "kind": "button",
+      "refersTo": "button-primary-night",
+      "description": "inkButton at night: dark Ash Tile fill, never amber, never a bright slab.",
+      "html": "<button class=\"ds-btn-primary-night\">Done</button>",
+      "css": ".ds-btn-primary-night { background: #33251A; color: #F3E7D7; height: 52px; width: 100%; border: none; border-radius: 9999px; font: 500 14px/20px Roboto, sans-serif; letter-spacing: 0.1px; transition: background 0.2s; } .ds-btn-primary-night:hover { background: #3D2D20; } .ds-btn-primary-night:focus-visible { outline: 2px solid #F3E7D7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button (day)",
+      "kind": "button",
+      "refersTo": "button-primary-day",
+      "description": "inkButton by day: ink fill, concrete text.",
+      "html": "<button class=\"ds-btn-primary-day\">Continue</button>",
+      "css": ".ds-btn-primary-day { background: #1E1915; color: #F2F0ED; height: 52px; width: 100%; border: none; border-radius: 9999px; font: 500 14px/20px Roboto, sans-serif; letter-spacing: 0.1px; transition: background 0.2s; } .ds-btn-primary-day:hover { background: #33291F; } .ds-btn-primary-day:focus-visible { outline: 2px solid #1E1915; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card (night)",
+      "kind": "card",
+      "refersTo": "card-night",
+      "description": "Flat tonal card, 20dp radius, no shadow.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Last night</div><div class=\"ds-card-body\">Quiet night: no scrolling after bedtime.</div></div>",
+      "css": ".ds-card { background: #22180F; border-radius: 20px; padding: 16px; font-family: Roboto, sans-serif; } .ds-card-title { color: #F3E7D7; font: 500 16px/24px Roboto, sans-serif; margin-bottom: 16px; } .ds-card-body { color: #B9AB99; font: 400 14px/20px Roboto, sans-serif; }"
+    },
+    {
+      "name": "Alert Card (night)",
+      "kind": "card",
+      "refersTo": "alert-card-night",
+      "description": "The one alert: streetlight-blue border, icon and action on the blue pool.",
+      "html": "<div class=\"ds-alert\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"#8FBAFF\" d=\"M12 7c2.76 0 5 2.24 5 5 0 .51-.1 1-.24 1.46l3.06 3.06c1.39-1.23 2.49-2.77 3.18-4.53C21.27 7.11 17 4 12 4c-1.27 0-2.49.2-3.64.57l2.17 2.17c.47-.14.96-.24 1.47-.24zM2.71 3.16a.996.996 0 0 0 0 1.41l1.97 1.97A11.892 11.892 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.52 0 2.97-.3 4.31-.82l2.72 2.72a.996.996 0 1 0 1.41-1.41L4.13 3.16c-.39-.39-1.03-.39-1.42 0z\"/></svg><span class=\"ds-alert-text\">DoomTrack can't see app usage.</span><button class=\"ds-alert-action\">Open settings</button></div>",
+      "css": ".ds-alert { display: flex; align-items: center; gap: 16px; background: #15202F; border: 1px solid #8FBAFF; border-radius: 16px; padding: 12px 16px; font-family: Roboto, sans-serif; } .ds-alert-text { flex: 1; color: #D6E4FF; font: 400 16px/24px Roboto, sans-serif; } .ds-alert-action { background: none; border: none; color: #8FBAFF; font: 500 14px/20px Roboto, sans-serif; padding: 10px 12px; border-radius: 9999px; } .ds-alert-action:hover { background: rgba(143,186,255,0.08); } .ds-alert-action:focus-visible { outline: 2px solid #8FBAFF; }"
+    },
+    {
+      "name": "App Row with Meter (night)",
+      "kind": "custom",
+      "refersTo": "meter-night",
+      "description": "Initial avatar, name and tabular duration, 4dp amber meter of today's share.",
+      "html": "<div class=\"ds-approw\"><div class=\"ds-avatar\">Y</div><div class=\"ds-approw-main\"><div class=\"ds-approw-line\"><span>YouTube</span><span class=\"ds-approw-dur\">13m</span></div><div class=\"ds-meter\"><div class=\"ds-meter-fill\" style=\"width:100%\"></div></div></div></div>",
+      "css": ".ds-approw { display: flex; align-items: center; gap: 12px; padding: 8px 0; font: 400 16px/24px Roboto, sans-serif; color: #F3E7D7; background: #120D09; } .ds-avatar { width: 40px; height: 40px; border-radius: 12px; background: #33251A; color: #B9AB99; display: grid; place-items: center; font: 500 16px/24px Roboto, sans-serif; } .ds-approw-main { flex: 1; } .ds-approw-line { display: flex; justify-content: space-between; } .ds-approw-dur { color: #B9AB99; font-variant-numeric: tabular-nums; } .ds-meter { margin-top: 6px; height: 4px; border-radius: 2px; background: #33251A; overflow: hidden; } .ds-meter-fill { height: 100%; background: #FFA62B; border-radius: 2px; }"
+    },
+    {
+      "name": "Blinds",
+      "kind": "custom",
+      "refersTo": "night-sodium",
+      "description": "Signature: horizontal capsule slats on the highest surface step, each lit band drawn in amber across every slat.",
+      "html": "<div class=\"ds-blinds\"><i></i><i></i><i></i><i></i><i></i></div>",
+      "css": ".ds-blinds { display: grid; grid-template-rows: repeat(5, 1fr); height: 72px; width: 320px; background: #22180F; padding: 0; } .ds-blinds i { display: block; align-self: center; height: 8.6px; border-radius: 3px; background: linear-gradient(90deg, #33251A 0 62%, #FFA62B 62% 71%, #33251A 71% 84%, #FFA62B 84% 86%, #33251A 86%); }"
+    },
+    {
+      "name": "Headline Sentence",
+      "kind": "custom",
+      "refersTo": "display-total",
+      "description": "Today's total in light 57sp tabular figures, then the after-bedtime figure in amber.",
+      "html": "<div class=\"ds-headline\"><div><span class=\"ds-total\">14m</span><span class=\"ds-unit\"> today</span></div><div><span class=\"ds-late\">14m</span><span class=\"ds-late-text\"> after bedtime last night</span></div></div>",
+      "css": ".ds-headline { background: #120D09; font-family: Roboto, sans-serif; padding: 12px 16px; } .ds-total { font-size: 57px; line-height: 64px; font-weight: 300; letter-spacing: -0.25px; color: #F3E7D7; font-variant-numeric: tabular-nums; } .ds-unit { font-size: 24px; color: #B9AB99; } .ds-late { font-size: 22px; line-height: 28px; color: #FFA62B; font-variant-numeric: tabular-nums; } .ds-late-text { font-size: 16px; font-weight: 500; color: #B9AB99; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sodium Street",
+    "overview": "The app is a bedroom at night with a streetlight outside. The ground is a warm near-black stepped from one sodium ramp, and a single amber light falls only on after-bedtime scrolling, on today, and on whatever is selected. Everything else stays in ash and three levels of warm ink, so the light means something wherever it lands. By day the street is pale concrete and the light becomes burnt-sodium ink.\n\nThe structure is plain Material 3 on Android: native app bars, list tiles, switches, sliders, Roboto on the M3 type scale, and rounded Material icons. The identity comes from colour discipline and one signature device, light through blind slats, rather than from custom chrome. Density is calm: one column, generous section gaps, and numbers stated plainly at large sizes.\n\nBreathing and Activities are always shown in the night scheme, whatever the phone's theme, because they open from a nudge in a dark room. The dashboard default it refuses is a white tonal dashboard with a donut chart and a single teal accent.",
+    "keyCharacteristics": [
+      "One amber light, with three meanings only: after-bedtime time, today, and selection.",
+      "One cool alert colour, streetlight blue, carried in the M3 error roles.",
+      "Text uses three ink levels only: ink, dim ink and faint ink.",
+      "Flat tonal layering. Cards have no elevation.",
+      "Signature: horizontal blind slats lit by sodium bands (Home's last-night card, the breathing panel, the launcher mark).",
+      "The night scheme leads. The day scheme is the same street by daylight."
+    ],
+    "rules": [
+      { "name": "The Three Meanings Rule", "body": "Amber marks after-bedtime time, today, and selection. Nothing else is lit. Primary buttons, headings, icons and alerts are never amber.", "section": "colors" },
+      { "name": "The One Alert Rule", "body": "There is one alert colour, streetlight blue, delivered through the error roles. A warning is never amber or red.", "section": "colors" },
+      { "name": "The Today Burns Brightest Rule", "body": "When a series mixes today with earlier days, today gets full amber (and bold ink for its label), and earlier days step down towards the ground.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Every duration, clock time, countdown and axis value uses tabular figures, so numbers don't jitter as they change.", "section": "typography" },
+      { "name": "The Sentence Headline Rule", "body": "A number is introduced by the sentence it belongs to (\"14m today\", \"14m after bedtime last night\"), never by an uppercase label above it.", "section": "typography" },
+      { "name": "The Tonal Lift Rule", "body": "Separate surfaces by tone, never by shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use amber only for after-bedtime time, today, and selection (The Three Meanings Rule).",
+      "Do use `inkButton` for every primary action: Ash Tile at night, ink by day.",
+      "Do route every warning through the error roles as a streetlight-blue alert card.",
+      "Do limit text to the three ink levels: onSurface, onSurfaceVariant and outline.",
+      "Do set every number in tabular figures, and keep today's total as the only display-size figure.",
+      "Do use Rounded Material icons.",
+      "Do keep anything opened from a nudge in the night scheme.",
+      "Do make the Blinds painter the place where time-of-night data and moments of calm are drawn.",
+      "Do give any animated guidance a text equivalent and a cut-state version for Remove animations."
+    ],
+    "donts": [
+      "Don't fill a primary button with amber, and don't use a near-white filled button at night.",
+      "Don't use amber or red for alerts.",
+      "Don't add shadows or elevation to cards. Separate surfaces by tonal steps instead.",
+      "Don't introduce a fourth ink level, or tint body text amber.",
+      "Don't put an uppercase eyebrow label above a number. The number sits in its sentence.",
+      "Don't ship brand logos for tracked apps. Use the initial avatar."
+    ]
+  }
+}

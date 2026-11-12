@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sodium Street mark: a streetlight's amber disc cut into five slats by bedroom blinds. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M54,32a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
+        <path android:fillColor="#FFA62B"
+            android:pathData="M30,32h48v6.4h-48z M30,41.4h48v6.4h-48z M30,50.8h48v6.4h-48z M30,60.2h48v6.4h-48z M30,69.6h48v6.4h-48z" />
+    </group>
+</vector>

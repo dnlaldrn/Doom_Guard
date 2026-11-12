@@ -42,6 +42,11 @@
                 android:value="Watches social app sessions at bedtime to show a wind-down reminder" />
         </service>
 
+        <!-- Watcher notification uses the same slatted-disc icon as the nudge. -->
+        <meta-data
+            android:name="com.doomtrack.doomtrack.WATCHER_ICON"
+            android:resource="@drawable/ic_stat_nudge" />
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

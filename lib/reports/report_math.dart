@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../settings/settings.dart';
 import '../tracking/session.dart';
 
 /// Total seconds of [s] that fall inside [startMs, endMs).
@@ -20,6 +21,20 @@ List<int> secondsPerDay(List<Session> s, DateTime firstDay, int days) => [
           DateTime(firstDay.year, firstDay.month, firstDay.day + i + 1).millisecondsSinceEpoch,
         ),
     ];
+
+/// After-bedtime seconds per local day; index 0 is [firstDay]. A day collects the tail of the
+/// previous evening's window plus the start of its own.
+List<int> bedtimeSecondsPerDay(List<Session> s, DateTime firstDay, int days, Bedtime b) => [
+      for (var i = 0; i < days; i++) _bedtimeSecondsOn(s, DateTime(firstDay.year, firstDay.month, firstDay.day + i), b),
+    ];
+
+int _bedtimeSecondsOn(List<Session> s, DateTime day, Bedtime b) {
+  final inDay = clipSessions(
+      s, day.millisecondsSinceEpoch, DateTime(day.year, day.month, day.day + 1).millisecondsSinceEpoch);
+  final (a1, b1) = bedtimeWindowFor(DateTime(day.year, day.month, day.day - 1), b);
+  final (a2, b2) = bedtimeWindowFor(day, b);
+  return secondsInWindow(inDay, a1, b1) + secondsInWindow(inDay, a2, b2);
+}
 
 /// Sessions trimmed to [startMs, endMs); ones fully outside are dropped.
 List<Session> clipSessions(List<Session> s, int startMs, int endMs) => [
