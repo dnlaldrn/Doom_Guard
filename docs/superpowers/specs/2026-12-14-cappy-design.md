@@ -74,9 +74,9 @@ Lying poses tuck the legs into the body (leg groups scaled to 0.3 on y) and lowe
 | Screen | Pose | Size | Scheme | Motion | Drag to turn |
 |---|---|---|---|---|---|
 | Onboarding | wave | 184 dp, replacing the 64 dp launcher mark above "Welcome to DoomTrack" | follows the phone | wave and blink | yes |
-| Home | sleep | 132 dp, right of the "14m today" headline | follows the phone | none at rest (see §6) | yes |
+| Home | sleep | 156 dp, right of the "14m today" headline | follows the phone | none at rest (see §6) | yes |
 | Nudge | peek | still PNG, the notification's large icon | night | none | n/a |
-| Breathing | breathe | 260 dp, sitting in front of the lower part of the blinds panel | always night | breath from the screen's own timer | no |
+| Breathing | breathe | 260 dp, lying in front of the lower part of the blinds panel | always night | breath from the screen's own timer | no |
 | Activities | read | 184 dp, between the app bar and the list | always night | blink | yes |
 
 On Home, Cappy is the same every day, whatever the numbers. The blinds stay the signature: on Breathing they
