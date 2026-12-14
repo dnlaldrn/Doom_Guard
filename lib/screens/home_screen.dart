@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
+import '../cappy.dart';
 import '../permissions.dart';
 import '../reports/report_math.dart';
 import '../settings/settings.dart';
@@ -130,19 +131,28 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: fmtDuration(r.week.last),
-                style: t.displayLarge!.copyWith(color: s.onSurface, fontWeight: FontWeight.w300, fontFeatures: tabular),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: fmtDuration(r.week.last),
+                      style: t.displayLarge!.copyWith(color: s.onSurface, fontWeight: FontWeight.w300, fontFeatures: tabular),
+                    ),
+                    TextSpan(
+                      text: ' today',
+                      style: t.headlineSmall!.copyWith(color: s.onSurfaceVariant),
+                    ),
+                  ],
+                ),
               ),
-              TextSpan(
-                text: ' today',
-                style: t.headlineSmall!.copyWith(color: s.onSurfaceVariant),
-              ),
-            ],
-          ),
+            ),
+            // Asleep, the same every day, whatever the numbers say.
+            const Cappy(CappyPose.sleep, size: 116),
+          ],
         ),
         const SizedBox(height: 4),
         Text.rich(

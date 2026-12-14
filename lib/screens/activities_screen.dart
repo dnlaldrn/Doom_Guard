@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../cappy.dart';
 import '../theme.dart';
 
 const _activities = [
@@ -19,6 +20,7 @@ class ActivitiesScreen extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.only(top: 8, bottom: 24),
       children: [
+        const Center(child: Cappy(CappyPose.read, size: 160)),
         for (final (icon, title, hint) in _activities)
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),

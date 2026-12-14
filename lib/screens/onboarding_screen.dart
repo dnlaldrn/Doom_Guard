@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../nudge/bedtime_watcher.dart';
 import '../permissions.dart';
+import '../cappy.dart';
 import '../theme.dart';
-import '../widgets.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -68,32 +68,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme, s = Theme.of(context).colorScheme;
-    final night = sodiumTheme(Brightness.dark).colorScheme;
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 32, 20, 20),
           children: [
-            // The launcher icon in miniature: a slatted sodium disc on the night ground, in both themes.
+            // Cappy waves hello; the -14 lines the drawn body up with the text below.
             Align(
               alignment: Alignment.centerLeft,
-              child: ExcludeSemantics(
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: night.surface, shape: BoxShape.circle),
-                  child: ClipOval(
-                    child: SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: Blinds(bands: const [(0, 1)], height: 40, open: .68, lit: night.primary),
-                    ),
-                  ),
-                ),
-              ),
+              child: Transform.translate(offset: const Offset(-14, 0), child: const Cappy(CappyPose.wave, size: 168)),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 4),
             Text('Welcome to DoomTrack', style: t.headlineMedium),
             const SizedBox(height: 8),
             Text(
