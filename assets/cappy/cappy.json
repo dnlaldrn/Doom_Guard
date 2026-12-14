@@ -1,0 +1,807 @@
+{
+ "version": 1,
+ "about": "Cappy, DoomTrack's capybara. One shared file: the design page and the app's renderer both draw from it. Units: Cappy stands on y=0 and faces +z. Angles in degrees.",
+ "palette": {
+  "fur": "#97714F",
+  "furDark": "#6B4E38",
+  "muzzle": "#8A6749",
+  "nose": "#2A1E14",
+  "eye": "#1A130D",
+  "glint": "#F3E7D7",
+  "cushion": "#4A3626",
+  "mug": "#B9AB99",
+  "cocoa": "#4A2E0A",
+  "book": "#7A6450",
+  "bookBand": "#B9AB99"
+ },
+ "light": {
+  "key": [
+   -0.55,
+   0.75,
+   0.65
+  ],
+  "keyColor": "#FFEBD2",
+  "fill": [
+   0.7,
+   0.2,
+   -0.3
+  ],
+  "fillColor": "#B9AB99",
+  "rimColor": "#F3E7D7",
+  "night": {
+   "ambient": 0.46,
+   "key": 0.62,
+   "fill": 0.16,
+   "rim": 0.22,
+   "exposure": 0.92
+  },
+  "day": {
+   "ambient": 0.58,
+   "key": 0.72,
+   "fill": 0.2,
+   "rim": 0.18,
+   "exposure": 1.06
+  }
+ },
+ "camera": {
+  "yaw": -24,
+  "pitch": 12,
+  "distance": 8,
+  "fov": 22,
+  "target": [
+   0,
+   0.86,
+   0.3
+  ]
+ },
+ "groups": {
+  "body": {
+   "pivot": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  "head": {
+   "pivot": [
+    0,
+    1.0,
+    0.35
+   ]
+  },
+  "legFL": {
+   "pivot": [
+    0.38,
+    0.46,
+    0.5
+   ]
+  },
+  "legFR": {
+   "pivot": [
+    -0.38,
+    0.46,
+    0.5
+   ]
+  },
+  "legBL": {
+   "pivot": [
+    0.46,
+    0.42,
+    -0.55
+   ]
+  },
+  "legBR": {
+   "pivot": [
+    -0.46,
+    0.42,
+    -0.55
+   ]
+  },
+  "cushion": {
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "prop": true,
+   "ground": true
+  },
+  "mug": {
+   "pivot": [
+    0,
+    0,
+    1.5
+   ],
+   "prop": true,
+   "ground": true
+  },
+  "book": {
+   "pivot": [
+    0,
+    0.64,
+    1.08
+   ],
+   "prop": true
+  }
+ },
+ "parts": [
+  {
+   "name": "body",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.72,
+    -0.05
+   ],
+   "r": [
+    0.78,
+    0.64,
+    0.95
+   ],
+   "color": "fur",
+   "seg": [
+    20,
+    14
+   ],
+   "round": 0.9
+  },
+  {
+   "name": "legFL",
+   "group": "legFL",
+   "shape": "ellipsoid",
+   "c": [
+    0.38,
+    0.22,
+    0.5
+   ],
+   "r": [
+    0.19,
+    0.22,
+    0.19
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ]
+  },
+  {
+   "name": "legFR",
+   "group": "legFR",
+   "shape": "ellipsoid",
+   "c": [
+    -0.38,
+    0.22,
+    0.5
+   ],
+   "r": [
+    0.19,
+    0.22,
+    0.19
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ]
+  },
+  {
+   "name": "legBL",
+   "group": "legBL",
+   "shape": "ellipsoid",
+   "c": [
+    0.46,
+    0.22,
+    -0.55
+   ],
+   "r": [
+    0.23,
+    0.22,
+    0.25
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ]
+  },
+  {
+   "name": "legBR",
+   "group": "legBR",
+   "shape": "ellipsoid",
+   "c": [
+    -0.46,
+    0.22,
+    -0.55
+   ],
+   "r": [
+    0.23,
+    0.22,
+    0.25
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ]
+  },
+  {
+   "name": "head",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    1.3,
+    0.5
+   ],
+   "r": [
+    0.56,
+    0.5,
+    0.62
+   ],
+   "color": "fur",
+   "seg": [
+    20,
+    14
+   ],
+   "round": 0.85,
+   "bias": 0.08
+  },
+  {
+   "name": "muzzle",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    1.12,
+    0.96
+   ],
+   "r": [
+    0.43,
+    0.31,
+    0.36
+   ],
+   "color": "muzzle",
+   "seg": [
+    18,
+    12
+   ],
+   "round": 0.6
+  },
+  {
+   "name": "nose",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    1.33,
+    1.27
+   ],
+   "r": [
+    0.16,
+    0.055,
+    0.055
+   ],
+   "color": "nose",
+   "seg": [
+    12,
+    8
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "round": 0.7,
+   "bias": 0.02
+  },
+  {
+   "name": "earL",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0.3,
+    1.74,
+    0.28
+   ],
+   "r": [
+    0.1,
+    0.09,
+    0.07
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "name": "earR",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    -0.3,
+    1.74,
+    0.28
+   ],
+   "r": [
+    0.1,
+    0.09,
+    0.07
+   ],
+   "color": "furDark",
+   "seg": [
+    10,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "name": "eyeL",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0.27,
+    1.57,
+    0.9
+   ],
+   "r": [
+    0.07,
+    0.08,
+    0.045
+   ],
+   "color": "eye",
+   "seg": [
+    10,
+    6
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "eye": true,
+   "bias": 0.2
+  },
+  {
+   "name": "eyeR",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    -0.27,
+    1.57,
+    0.9
+   ],
+   "r": [
+    0.07,
+    0.08,
+    0.045
+   ],
+   "color": "eye",
+   "seg": [
+    10,
+    6
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "eye": true,
+   "bias": 0.2
+  },
+  {
+   "name": "glintL",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0.24500000000000002,
+    1.6,
+    0.945
+   ],
+   "r": [
+    0.018,
+    0.018,
+    0.012
+   ],
+   "color": "glint",
+   "seg": [
+    6,
+    4
+   ],
+   "glint": true,
+   "bias": 0.35
+  },
+  {
+   "name": "glintR",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    -0.29500000000000004,
+    1.6,
+    0.945
+   ],
+   "r": [
+    0.018,
+    0.018,
+    0.012
+   ],
+   "color": "glint",
+   "seg": [
+    6,
+    4
+   ],
+   "glint": true,
+   "bias": 0.35
+  },
+  {
+   "name": "cushion",
+   "group": "cushion",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.1,
+    0
+   ],
+   "r": [
+    1.08,
+    0.16,
+    1.2
+   ],
+   "color": "cushion",
+   "seg": [
+    20,
+    8
+   ]
+  },
+  {
+   "name": "mug",
+   "group": "mug",
+   "shape": "cylinder",
+   "c": [
+    0,
+    0.21,
+    1.5
+   ],
+   "r": [
+    0.2,
+    0.21,
+    0.2
+   ],
+   "color": "mug",
+   "seg": [
+    16,
+    1
+   ]
+  },
+  {
+   "name": "cocoa",
+   "group": "mug",
+   "shape": "cylinder",
+   "c": [
+    0,
+    0.415,
+    1.5
+   ],
+   "r": [
+    0.17,
+    0.01,
+    0.17
+   ],
+   "color": "cocoa",
+   "seg": [
+    16,
+    1
+   ],
+   "bias": 0.05
+  },
+  {
+   "name": "mugHandle",
+   "group": "mug",
+   "shape": "ellipsoid",
+   "c": [
+    0.22,
+    0.22,
+    1.5
+   ],
+   "r": [
+    0.07,
+    0.11,
+    0.045
+   ],
+   "color": "mug",
+   "seg": [
+    8,
+    6
+   ]
+  },
+  {
+   "name": "book",
+   "group": "book",
+   "shape": "box",
+   "c": [
+    0,
+    0.64,
+    1.08
+   ],
+   "r": [
+    0.32,
+    0.22,
+    0.045
+   ],
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "color": "book",
+   "bias": 0.1
+  },
+  {
+   "name": "bookBand",
+   "group": "book",
+   "shape": "box",
+   "c": [
+    0,
+    0.707,
+    1.116
+   ],
+   "r": [
+    0.32,
+    0.035,
+    0.004
+   ],
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "color": "bookBand",
+   "bias": 0.12
+  }
+ ],
+ "breath": {
+  "body": {
+   "s": [
+    0.04,
+    0.06,
+    0.03
+   ]
+  },
+  "head": {
+   "t": [
+    0,
+    0.06,
+    0.01
+   ]
+  }
+ },
+ "poses": {
+  "idle": {
+   "about": "The character sheet's rest pose: awake, calm, blinking.",
+   "eyes": 0.85,
+   "blink": true,
+   "breath": {
+    "period": 4.5,
+    "amp": 0.35
+   },
+   "groups": {
+    "head": {
+     "r": [
+      0,
+      0,
+      4
+     ]
+    }
+   }
+  },
+  "peek": {
+   "about": "Nudge: Cappy looks up from a warm mug. Ships as a still in the notification.",
+   "eyes": 1,
+   "blink": true,
+   "props": [
+    "mug"
+   ],
+   "breath": {
+    "period": 4.5,
+    "amp": 0.25
+   },
+   "groups": {
+    "head": {
+     "r": [
+      -8,
+      0,
+      10
+     ]
+    }
+   }
+  },
+  "breathe": {
+   "about": "Breathing: eyes closed on a cushion. The app drives breath from breathPhase(), 4 s in, 4 s hold, 6 s out.",
+   "eyes": 0.1,
+   "props": [
+    "cushion"
+   ],
+   "root": {
+    "t": [
+     0,
+     0.22,
+     0
+    ]
+   },
+   "groups": {
+    "head": {
+     "r": [
+      -4,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "read": {
+   "about": "Activities: Cappy holds a small book.",
+   "eyes": 0.5,
+   "blink": true,
+   "props": [
+    "book"
+   ],
+   "breath": {
+    "period": 4.5,
+    "amp": 0.25
+   },
+   "groups": {
+    "head": {
+     "r": [
+      8,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      -0.02,
+      0
+     ]
+    },
+    "legFL": {
+     "r": [
+      -80,
+      0,
+      22
+     ],
+     "s": [
+      1,
+      1.45,
+      1
+     ]
+    },
+    "legFR": {
+     "r": [
+      -80,
+      0,
+      -22
+     ],
+     "s": [
+      1,
+      1.45,
+      1
+     ]
+    }
+   }
+  },
+  "sleep": {
+   "about": "Home: curled up asleep. Never reacts to the numbers.",
+   "eyes": 0.1,
+   "breath": {
+    "period": 6,
+    "amp": 0.5
+   },
+   "root": {
+    "t": [
+     0,
+     -0.09,
+     0
+    ]
+   },
+   "groups": {
+    "body": {
+     "s": [
+      1.04,
+      0.9,
+      1
+     ]
+    },
+    "head": {
+     "r": [
+      24,
+      0,
+      8
+     ],
+     "t": [
+      0,
+      -0.22,
+      0.02
+     ]
+    },
+    "legFL": {
+     "s": [
+      1,
+      0.45,
+      1
+     ]
+    },
+    "legFR": {
+     "s": [
+      1,
+      0.45,
+      1
+     ]
+    },
+    "legBL": {
+     "s": [
+      1,
+      0.45,
+      1
+     ]
+    },
+    "legBR": {
+     "s": [
+      1,
+      0.45,
+      1
+     ]
+    }
+   }
+  },
+  "wave": {
+   "about": "Onboarding: hello.",
+   "eyes": 1,
+   "blink": true,
+   "breath": {
+    "period": 4.5,
+    "amp": 0.3
+   },
+   "groups": {
+    "head": {
+     "r": [
+      -4,
+      0,
+      6
+     ]
+    },
+    "legFL": {
+     "r": [
+      -20,
+      0,
+      140
+     ],
+     "t": [
+      0.24,
+      0.16,
+      0.05
+     ],
+     "s": [
+      1,
+      1.3,
+      1
+     ],
+     "swing": {
+      "axis": 2,
+      "deg": -18,
+      "period": 1.1
+     }
+    }
+   }
+  }
+ }
+}
