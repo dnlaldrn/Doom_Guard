@@ -24,6 +24,7 @@ Phone 1: ____________ (brand/model, Android version)  Phone 2: ____________
 | 5.1 | Breathing | DoomTrack in background, tap the nudge: Breathing opens, ends on Activities after 60 s | | |
 | 5.2 | Breathing | Swipe DoomTrack away from recents, trigger a nudge, tap it: Breathing opens | | |
 | 5.3 | Breathing | Skip goes straight to Activities; Done closes Activities | | |
+| 5.4 | Breathing | Tap a nudge with DoomTrack swiped away: Cappy shows at once on the cushion and breathes in step with the blinds (in, hold, out); with Remove animations on, Cappy jumps between three states with the blinds | | |
 | 6.1 | Hardening | Block DoomTrack notifications: home shows the notifications banner | | |
 | 6.2 | Hardening | Without the battery exemption: the "Nudges may be unreliable" banner shows; Fix opens the system prompt | | |
 | 6.3 | Hardening | Screen off 30 min in demo mode, unlock, open Instagram: nudge still arrives | | |

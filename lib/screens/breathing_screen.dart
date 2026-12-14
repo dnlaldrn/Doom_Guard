@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../cappy.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -64,25 +65,39 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
                   children: [
                     const Spacer(),
                     ExcludeSemantics(
-                      child: Container(
-                        width: 240,
-                        height: 300,
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          color: s.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                        child: Blinds(
-                          bands: const [(0, 1)],
-                          slats: 9,
-                          height: 300,
-                          // Capped below fully open and full amber: slats stay readable and the peak stays soft in the dark.
-                          open: 0.12 + 0.68 * open,
-                          lit: Color.lerp(s.primaryContainer, s.primary, 0.85 * open),
+                      child: SizedBox(
+                        width: 300,
+                        height: 404,
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              left: 30,
+                              top: 0,
+                              child: Container(
+                                width: 240,
+                                height: 300,
+                                clipBehavior: Clip.antiAlias,
+                                decoration: BoxDecoration(
+                                  color: s.surfaceContainerLow,
+                                  borderRadius: BorderRadius.circular(28),
+                                ),
+                                child: Blinds(
+                                  bands: const [(0, 1)],
+                                  slats: 9,
+                                  height: 300,
+                                  // Capped below fully open and full amber: slats stay readable and the peak stays soft in the dark.
+                                  open: 0.12 + 0.68 * open,
+                                  lit: Color.lerp(s.primaryContainer, s.primary, 0.85 * open),
+                                ),
+                              ),
+                            ),
+                            // Cappy sits on a cushion in front of the window and breathes with the blinds.
+                            Positioned(left: 35, top: 174, child: Cappy(CappyPose.breathe, size: 230, breath: open)),
+                          ],
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 24),
                     Text(label, style: t.headlineMedium, semanticsLabel: label),
                     const SizedBox(height: 8),
                     Text(
