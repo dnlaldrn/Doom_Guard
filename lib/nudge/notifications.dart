@@ -65,27 +65,33 @@ AndroidFlutterLocalNotificationsPlugin? get androidNotifications =>
 /// "How long do you plan to stay?" when a tracked app opens at bedtime. Quiet, asked once per session, and
 /// gone after a minute if ignored. The buttons answer without opening DoomTrack.
 Future<void> showIntentionQuestion(String appName, String sessionKey) => _plugin.show(
-      id: _questionId,
-      title: 'How long do you plan to stay?',
-      body: "On $appName. I'll check in when the time's up.",
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails('checkins', 'Bedtime check-ins',
-            channelDescription: 'Asks how long you plan to stay when a social app opens at bedtime',
-            importance: Importance.high,
-            priority: Priority.high,
-            playSound: false,
-            enableVibration: false,
-            timeoutAfter: 60000,
-            color: const Color(0xFFFFA62B), // sodium amber, like the nudge
-            largeIcon: const DrawableResourceAndroidBitmap('cappy_peek'),
-            actions: [
-              for (final m in _choices)
-                AndroidNotificationAction('$_intentPrefix$m', '$m min',
-                    showsUserInterface: false, cancelNotification: true),
-            ]),
-      ),
-      payload: sessionKey,
-    );
+  id: _questionId,
+  title: 'How long do you plan to stay?',
+  body: "On $appName. I'll check in when the time's up.",
+  notificationDetails: intentionDetails(),
+  payload: sessionKey,
+);
+
+NotificationDetails intentionDetails() => NotificationDetails(
+  android: AndroidNotificationDetails(
+    'checkins',
+    'Bedtime check-ins',
+    channelDescription: 'Asks how long you plan to stay when a social app opens at bedtime',
+    importance: Importance.high,
+    priority: Priority.high,
+    playSound: false,
+    enableVibration: false,
+    timeoutAfter: 60000,
+    color: const Color(0xFFFFA62B), // sodium amber, like the nudge
+    largeIcon: const DrawableResourceAndroidBitmap('cappy_peek'),
+    // Own group, so Android never bundles it with the watcher notification and hides its buttons.
+    groupKey: 'com.doomtrack.doomtrack.CHECKIN',
+    actions: [
+      for (final m in _choices)
+        AndroidNotificationAction('$_intentPrefix$m', '$m min', showsUserInterface: false, cancelNotification: true),
+    ],
+  ),
+);
 
 /// A tapped "5/15/30 min" button. Runs in a background isolate, so the choice reaches the watcher
 /// through SharedPreferences.

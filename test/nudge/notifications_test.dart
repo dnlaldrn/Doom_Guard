@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:doomtrack/nudge/intention.dart';
 import 'package:doomtrack/nudge/notifications.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -27,5 +29,19 @@ void main() {
         payload: 'com.instagram.android@123'));
     await pumpEventQueue();
     expect(await loadIntention(), const Intention('com.instagram.android@123', 15));
+  });
+
+  test('the question stays out of the watcher bundle and keeps its buttons', () {
+    final a = intentionDetails().android!;
+    // Ungrouped, Android bundles it with the watcher notification and hides the buttons.
+    expect(a.groupKey, 'com.doomtrack.doomtrack.CHECKIN');
+    expect([for (final x in a.actions!) x.title], ['5 min', '15 min', '30 min']);
+    expect([a.playSound, a.enableVibration, a.importance, a.timeoutAfter], [false, false, Importance.high, 60000]);
+  });
+
+  test('the manifest declares the receiver that delivers button taps', () {
+    // Without it Android drops the "5/15/30 min" taps silently (flutter_local_notifications README).
+    final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver'));
   });
 }
