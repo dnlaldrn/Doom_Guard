@@ -122,6 +122,12 @@ Tap **Grant** on each permission row:
 
 **To see a nudge straight away:** open **Settings**, turn on **Demo mode**, then stay in a tracked app (YouTube is preinstalled on the emulator). A nudge should arrive within about 45 seconds. Turn demo mode off when you're done.
 
+To open YouTube on the running emulator from PowerShell, instead of finding it in the app list:
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell monkey -p com.google.android.youtube -c android.intent.category.LAUNCHER 1
+```
+
 ---
 
 ## 7. Other commands
