@@ -40,13 +40,17 @@ rather than an alarm. Capybaras are known for being calm, which is what the app 
 
 ## 4. The character
 
-Cappy is soft and rounded like a clay toy: a loaf-shaped body, a large head with a boxy capybara snout,
-a dark nose pad, small eyes set high with a glint, tiny ears, and four stubby legs. Calm, a little sleepy,
-never in a hurry.
+Cappy is built like a real capybara, lit softly like a clay model. It has a long barrel body, a high round
+rump with no tail, a deep chest and a thick short neck. The head is blunt, deep and nearly rectangular, and
+the snout carries on the line of the forehead. The flat dark nose has nostrils on top. Small eyes and small
+rounded ears are set high on the head. The legs are short and sturdy, with dark feet, and the hind feet are
+long. Calm, a little sleepy, never in a hurry. (This replaced a first, chibi-style draft at the user's
+request: "make it more realistic".)
 
-**Palette** (in `assets/cappy/cappy.json`). Fur `#97714F`, paws and ears `#6B4E38`, snout `#8A6749`,
-nose `#2A1E14`, eyes `#1A130D`, glint `#F3E7D7`, cushion `#4A3626`, mug `#B9AB99` with cocoa `#4A2E0A`,
-book `#7A6450` with a `#B9AB99` band. Cappy is never amber (The Three Meanings Rule in DESIGN.md).
+**Palette** (in `assets/cappy/cappy.json`). Fur `#94673F`, darkening along the back to `#7A5232` and
+lightening on the belly to `#B48D61`. Face `#8C603C`, nose `#5C4130`, feet and ears `#4E3726`, eyes and
+nostrils `#120C08`, glint `#F3E7D7`. Props: cushion `#4A3626`, mug `#B9AB99` with cocoa `#4A2E0A`, book
+`#5E4A3A` with `#B9AB99` pages. Cappy is never amber (The Three Meanings Rule in DESIGN.md).
 
 **Lighting.** A warm key light from the upper left, a dim ash fill and a soft ink rim, all fixed to the
 camera. Two settings: night (dimmer, so Cappy stays darker than the ink text) and day. There is no amber
@@ -56,12 +60,14 @@ rim light.
 
 | Pose | Used on | What Cappy does |
 |---|---|---|
-| `idle` | design canvas only | Awake, resting, blinking |
-| `peek` | Nudge (still) | Looks up from a warm mug, head tilted |
-| `breathe` | Breathing | Eyes closed on a cushion. The body swells with the breath value |
-| `read` | Activities | Holds a small book at the chest, eyes half closed |
-| `sleep` | Home | Lying low, head down, eyes closed |
-| `wave` | Onboarding | Raises a front paw and waves |
+| `idle` | design canvas only | Standing, head a little low, blinking |
+| `peek` | Nudge (still) | Standing beside a warm mug, head raised and turned to you |
+| `breathe` | Breathing | Lying on a cushion, eyes closed. The body swells with the breath value |
+| `read` | Activities | Lying down, head lowered over an open book on the ground, eyes half closed |
+| `sleep` | Home | Lying down, chin low, eyes closed |
+| `wave` | Onboarding | Standing, head turned to you, one front paw lifted and swaying |
+
+Lying poses tuck the legs into the body (leg groups scaled to 0.3 on y) and lower the root.
 
 ## 5. Where Cappy appears
 
@@ -87,14 +93,17 @@ updates all three.
 **The data contract is `assets/cappy/cappy.json`.** It holds parts (ellipsoid, superellipsoid via `round`,
 cylinder and box, each with a centre, radii, rotation, colour, mesh segments, and an optional `bias`),
 groups with pivots (props marked `prop` / `ground`), the palette, the lights, the camera, the breath
-deltas and the poses. The design canvas and the app both draw from this file. A change to Cappy is a
+deltas and the poses. A part may name `over` and `under` colours. Each vertex blends towards them by its
+model-space normal (`over` for normal y from 0.35 to 0.95, `under` for 0 to −0.75), which gives the darker
+back and lighter belly. The design canvas and the app both draw from this file. A change to Cappy is a
 change to this file.
 
 **The algorithm** is `docs/cappy/cappy-render.js`, the reference the design canvas runs. The Dart port is a
 straight translation:
-1. On load, build each part's mesh in model space. Drop triangles buried inside another part of the same
-   group (snout in head, nose in snout), using a 0.8 inside test so seams overlap. Eyes and glints are
-   excluded because they squash per frame.
+1. On load, build each part's mesh in model space, with per-vertex base colours from `over` and `under`.
+   Drop a triangle when all three of its corners are inside another part of the same group (chest in
+   torso, snout in head). Seams keep both skins and never open a gap. Eyes and glints are excluded because
+   they squash per frame.
 2. Each frame: blend the current pose towards the target pose (exponential, k = 9/s). Apply breath, blink
    (eyes scale on y) and swing. Transform by group, then root, then camera yaw and pitch. Light every
    vertex on the CPU (ambient, key, fill, rim, height-based occlusion, exposure).
@@ -143,8 +152,8 @@ static pose under Remove animations. Text and controls are unchanged, so system 
 
 **Unit tests** (pure Dart):
 - every part names a known group and palette entry, and every pose names known groups and props
-- the model stays under 3,000 triangles, and buried-triangle culling removes some triangles from the snout
-  and head
+- the whole model, props included, stays under 4,000 triangles, and buried-triangle culling removes
+  triangles from the overlapping body parts
 - a frame's triangles come out sorted far to near, and back-facing triangles are dropped
 - `breath` of 0 and 1 change the body's size by the breath deltas, and Remove-animations mode yields
   identical frames at different times
@@ -159,7 +168,7 @@ static pose under Remove animations. Text and controls are unchanged, so system 
 
 | Stage | Build | Done when |
 |---|---|---|
-| **0. Render check** | A temporary debug screen that draws about 2,500 vertex-coloured triangles with `drawVertices` | On both phones under Impeller: vertex colours show (`BlendMode.dst`), alpha in the shadow blends, there are no hairline cracks between triangles, and it holds 60 fps. If `BlendMode.dst` fails, try `BlendMode.modulate` with a white paint before going on |
+| **0. Render check** | A temporary debug screen that draws about 3,000 vertex-coloured triangles with `drawVertices` | On both phones under Impeller: vertex colours show (`BlendMode.dst`), alpha in the shadow blends, there are no hairline cracks between triangles, and it holds 60 fps. If `BlendMode.dst` fails, try `BlendMode.modulate` with a white paint before going on |
 | 1. Port | `cappy_model.dart` and `cappy_frame.dart` plus the unit tests in §8 | Tests pass. A debug screen shows all six poses and they match the design canvas |
 | 2. Breathing | Cappy on Breathing, driven by `open` | Device checks in §8 pass |
 | 3. Other screens | Onboarding, Activities, Home | Each matches its artboard. Home doesn't repaint at rest |
@@ -171,7 +180,7 @@ static pose under Remove animations. Text and controls are unchanged, so system 
 | Risk | Mitigation |
 |---|---|
 | `drawVertices` behaves differently under Impeller (blend mode, alpha, cracks) | Stage 0 runs first. Flat-colour fallback per triangle if vertex colours fail |
-| CPU cost of transforming and sorting about 2,500 triangles per frame on a low-end phone | Reuse typed lists across frames. Only Breathing animates continuously, for 60 s. Lower the mesh segments in the JSON if needed |
+| CPU cost of transforming and sorting about 3,000 triangles per frame on a low-end phone | Reuse typed lists across frames. Only Breathing animates continuously, for 60 s. Lower the mesh segments in the JSON if needed |
 | Sort artefacts where parts of different groups meet (head and body) | Part `bias` in the JSON. Keep parts nested or touching |
 | Jagged silhouettes (no anti-aliasing on `drawVertices`) | Phones render at 2.5–3× density. Accept, or draw the canvas at 2× and downscale if it looks rough |
 

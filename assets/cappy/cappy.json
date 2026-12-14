@@ -1,18 +1,21 @@
 {
- "version": 1,
- "about": "Cappy, DoomTrack's capybara. One shared file: the design page and the app's renderer both draw from it. Units: Cappy stands on y=0 and faces +z. Angles in degrees.",
+ "version": 2,
+ "about": "Cappy, DoomTrack's capybara. One shared file: the design page and the app's renderer both draw from it. Units: Cappy stands on y=0 and faces +z. Angles in degrees. A part's 'over' and 'under' colours shade its top and belly.",
  "palette": {
-  "fur": "#97714F",
-  "furDark": "#6B4E38",
-  "muzzle": "#8A6749",
-  "nose": "#2A1E14",
-  "eye": "#1A130D",
+  "fur": "#94673F",
+  "furBack": "#7A5232",
+  "belly": "#B48D61",
+  "face": "#8C603C",
+  "furDark": "#4E3726",
+  "nose": "#3B2A1F",
+  "eye": "#120C08",
   "glint": "#F3E7D7",
   "cushion": "#4A3626",
   "mug": "#B9AB99",
   "cocoa": "#4A2E0A",
-  "book": "#7A6450",
-  "bookBand": "#B9AB99"
+  "book": "#5E4A3A",
+  "pages": "#B9AB99",
+  "noseSkin": "#5C4130"
  },
  "light": {
   "key": [
@@ -29,72 +32,72 @@
   "fillColor": "#B9AB99",
   "rimColor": "#F3E7D7",
   "night": {
-   "ambient": 0.46,
-   "key": 0.62,
+   "ambient": 0.44,
+   "key": 0.66,
    "fill": 0.16,
-   "rim": 0.22,
+   "rim": 0.2,
    "exposure": 0.92
   },
   "day": {
-   "ambient": 0.58,
-   "key": 0.72,
+   "ambient": 0.56,
+   "key": 0.74,
    "fill": 0.2,
-   "rim": 0.18,
+   "rim": 0.16,
    "exposure": 1.06
   }
  },
  "camera": {
-  "yaw": -24,
-  "pitch": 12,
-  "distance": 8,
-  "fov": 22,
+  "yaw": -38,
+  "pitch": 10,
+  "distance": 7.6,
+  "fov": 24,
   "target": [
    0,
-   0.86,
-   0.3
+   0.62,
+   0.35
   ]
  },
  "groups": {
   "body": {
    "pivot": [
     0,
-    0.1,
+    0.22,
     0
    ]
   },
   "head": {
    "pivot": [
     0,
-    1.0,
-    0.35
+    0.87,
+    0.8
    ]
   },
   "legFL": {
    "pivot": [
-    0.38,
-    0.46,
-    0.5
+    0.27,
+    0.54,
+    0.62
    ]
   },
   "legFR": {
    "pivot": [
-    -0.38,
-    0.46,
-    0.5
+    -0.27,
+    0.54,
+    0.62
    ]
   },
   "legBL": {
    "pivot": [
-    0.46,
+    0.33,
     0.42,
-    -0.55
+    -0.6
    ]
   },
   "legBR": {
    "pivot": [
-    -0.46,
+    -0.33,
     0.42,
-    -0.55
+    -0.6
    ]
   },
   "cushion": {
@@ -108,9 +111,9 @@
   },
   "mug": {
    "pivot": [
+    0.5,
     0,
-    0,
-    1.5
+    1.6
    ],
    "prop": true,
    "ground": true
@@ -118,15 +121,16 @@
   "book": {
    "pivot": [
     0,
-    0.64,
-    1.08
+    0,
+    1.82
    ],
-   "prop": true
+   "prop": true,
+   "ground": true
   }
  },
  "parts": [
   {
-   "name": "body",
+   "name": "torso",
    "group": "body",
    "shape": "ellipsoid",
    "c": [
@@ -135,30 +139,182 @@
     -0.05
    ],
    "r": [
-    0.78,
-    0.64,
-    0.95
+    0.55,
+    0.46,
+    1.0
    ],
    "color": "fur",
    "seg": [
     20,
-    14
+    12
    ],
-   "round": 0.9
+   "round": 0.85,
+   "over": "furBack",
+   "under": "belly"
+  },
+  {
+   "name": "rump",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.76,
+    -0.68
+   ],
+   "r": [
+    0.57,
+    0.5,
+    0.55
+   ],
+   "color": "fur",
+   "seg": [
+    16,
+    10
+   ],
+   "over": "furBack",
+   "under": "belly"
+  },
+  {
+   "name": "chest",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.7,
+    0.55
+   ],
+   "r": [
+    0.47,
+    0.44,
+    0.5
+   ],
+   "color": "fur",
+   "seg": [
+    14,
+    10
+   ],
+   "over": "furBack",
+   "under": "belly"
+  },
+  {
+   "name": "neck",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.9,
+    0.82
+   ],
+   "r": [
+    0.36,
+    0.36,
+    0.38
+   ],
+   "color": "fur",
+   "seg": [
+    14,
+    8
+   ],
+   "over": "furBack",
+   "under": "belly"
+  },
+  {
+   "name": "thighL",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    0.34,
+    0.54,
+    -0.72
+   ],
+   "r": [
+    0.2,
+    0.36,
+    0.34
+   ],
+   "color": "fur",
+   "seg": [
+    12,
+    8
+   ],
+   "over": "furBack"
+  },
+  {
+   "name": "thighR",
+   "group": "body",
+   "shape": "ellipsoid",
+   "c": [
+    -0.34,
+    0.54,
+    -0.72
+   ],
+   "r": [
+    0.2,
+    0.36,
+    0.34
+   ],
+   "color": "fur",
+   "seg": [
+    12,
+    8
+   ],
+   "over": "furBack"
   },
   {
    "name": "legFL",
    "group": "legFL",
    "shape": "ellipsoid",
    "c": [
-    0.38,
-    0.22,
-    0.5
+    0.27,
+    0.28,
+    0.62
    ],
    "r": [
-    0.19,
-    0.22,
-    0.19
+    0.155,
+    0.27,
+    0.155
+   ],
+   "color": "fur",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "furDark"
+  },
+  {
+   "name": "legFR",
+   "group": "legFR",
+   "shape": "ellipsoid",
+   "c": [
+    -0.27,
+    0.28,
+    0.62
+   ],
+   "r": [
+    0.155,
+    0.27,
+    0.155
+   ],
+   "color": "fur",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "furDark"
+  },
+  {
+   "name": "footFL",
+   "group": "legFL",
+   "shape": "ellipsoid",
+   "c": [
+    0.27,
+    0.04,
+    0.69
+   ],
+   "r": [
+    0.125,
+    0.05,
+    0.16
    ],
    "color": "furDark",
    "seg": [
@@ -167,18 +323,18 @@
    ]
   },
   {
-   "name": "legFR",
+   "name": "footFR",
    "group": "legFR",
    "shape": "ellipsoid",
    "c": [
-    -0.38,
-    0.22,
-    0.5
+    -0.27,
+    0.04,
+    0.69
    ],
    "r": [
-    0.19,
-    0.22,
-    0.19
+    0.125,
+    0.05,
+    0.16
    ],
    "color": "furDark",
    "seg": [
@@ -191,34 +347,56 @@
    "group": "legBL",
    "shape": "ellipsoid",
    "c": [
-    0.46,
+    0.33,
     0.22,
-    -0.55
+    -0.6
    ],
    "r": [
-    0.23,
+    0.155,
     0.22,
-    0.25
+    0.155
    ],
-   "color": "furDark",
+   "color": "fur",
    "seg": [
-    10,
-    6
-   ]
+    12,
+    8
+   ],
+   "under": "furDark"
   },
   {
    "name": "legBR",
    "group": "legBR",
    "shape": "ellipsoid",
    "c": [
-    -0.46,
+    -0.33,
     0.22,
-    -0.55
+    -0.6
    ],
    "r": [
-    0.23,
+    0.155,
     0.22,
-    0.25
+    0.155
+   ],
+   "color": "fur",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "furDark"
+  },
+  {
+   "name": "footBL",
+   "group": "legBL",
+   "shape": "ellipsoid",
+   "c": [
+    0.33,
+    0.04,
+    -0.5
+   ],
+   "r": [
+    0.115,
+    0.05,
+    0.21
    ],
    "color": "furDark",
    "seg": [
@@ -227,47 +405,135 @@
    ]
   },
   {
-   "name": "head",
-   "group": "head",
+   "name": "footBR",
+   "group": "legBR",
    "shape": "ellipsoid",
    "c": [
-    0,
-    1.3,
-    0.5
+    -0.33,
+    0.04,
+    -0.5
    ],
    "r": [
-    0.56,
-    0.5,
-    0.62
+    0.115,
+    0.05,
+    0.21
    ],
-   "color": "fur",
+   "color": "furDark",
    "seg": [
-    20,
-    14
-   ],
-   "round": 0.85,
-   "bias": 0.08
+    10,
+    6
+   ]
   },
   {
-   "name": "muzzle",
+   "name": "cranium",
    "group": "head",
    "shape": "ellipsoid",
    "c": [
     0,
-    1.12,
-    0.96
+    1.05,
+    1.1
    ],
    "r": [
-    0.43,
+    0.33,
     0.31,
-    0.36
+    0.34
    ],
-   "color": "muzzle",
+   "color": "face",
    "seg": [
-    18,
-    12
+    16,
+    10
    ],
-   "round": 0.6
+   "round": 0.8,
+   "over": "furBack",
+   "bias": 0.06
+  },
+  {
+   "name": "snout",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.95,
+    1.43
+   ],
+   "r": [
+    0.27,
+    0.29,
+    0.32
+   ],
+   "color": "face",
+   "seg": [
+    16,
+    10
+   ],
+   "round": 0.62,
+   "bias": 0.06
+  },
+  {
+   "name": "cheekL",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0.2,
+    0.85,
+    1.22
+   ],
+   "r": [
+    0.15,
+    0.2,
+    0.26
+   ],
+   "color": "face",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "belly",
+   "bias": 0.06
+  },
+  {
+   "name": "cheekR",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    -0.2,
+    0.85,
+    1.22
+   ],
+   "r": [
+    0.15,
+    0.2,
+    0.26
+   ],
+   "color": "face",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "belly",
+   "bias": 0.06
+  },
+  {
+   "name": "jaw",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.72,
+    1.33
+   ],
+   "r": [
+    0.19,
+    0.11,
+    0.27
+   ],
+   "color": "face",
+   "seg": [
+    12,
+    8
+   ],
+   "under": "belly",
+   "bias": 0.06
   },
   {
    "name": "nose",
@@ -275,50 +541,118 @@
    "shape": "ellipsoid",
    "c": [
     0,
-    1.33,
-    1.27
+    1.04,
+    1.69
    ],
    "r": [
-    0.16,
-    0.055,
-    0.055
+    0.19,
+    0.14,
+    0.05
    ],
-   "color": "nose",
+   "color": "noseSkin",
    "seg": [
-    12,
-    8
-   ],
-   "rot": [
-    -30,
-    0,
-    0
+    14,
+    10
    ],
    "round": 0.7,
-   "bias": 0.02
+   "bias": 0.1
+  },
+  {
+   "name": "nostrilL",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0.075,
+    1.14,
+    1.72
+   ],
+   "r": [
+    0.045,
+    0.016,
+    0.028
+   ],
+   "color": "eye",
+   "seg": [
+    8,
+    6
+   ],
+   "rot": [
+    -40,
+    0,
+    -25
+   ],
+   "bias": 0.16
+  },
+  {
+   "name": "nostrilR",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    -0.075,
+    1.14,
+    1.72
+   ],
+   "r": [
+    0.045,
+    0.016,
+    0.028
+   ],
+   "color": "eye",
+   "seg": [
+    8,
+    6
+   ],
+   "rot": [
+    -40,
+    0,
+    25
+   ],
+   "bias": 0.16
+  },
+  {
+   "name": "lip",
+   "group": "head",
+   "shape": "ellipsoid",
+   "c": [
+    0,
+    0.91,
+    1.735
+   ],
+   "r": [
+    0.012,
+    0.08,
+    0.015
+   ],
+   "color": "eye",
+   "seg": [
+    6,
+    6
+   ],
+   "bias": 0.16
   },
   {
    "name": "earL",
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    0.3,
-    1.74,
-    0.28
+    0.21,
+    1.37,
+    0.9
    ],
    "r": [
-    0.1,
     0.09,
-    0.07
+    0.09,
+    0.055
    ],
    "color": "furDark",
    "seg": [
     10,
-    6
+    8
    ],
    "rot": [
     0,
-    0,
-    -20
+    25,
+    -10
    ]
   },
   {
@@ -326,24 +660,24 @@
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    -0.3,
-    1.74,
-    0.28
+    -0.21,
+    1.37,
+    0.9
    ],
    "r": [
-    0.1,
     0.09,
-    0.07
+    0.09,
+    0.055
    ],
    "color": "furDark",
    "seg": [
     10,
-    6
+    8
    ],
    "rot": [
     0,
-    0,
-    20
+    -25,
+    10
    ]
   },
   {
@@ -351,23 +685,23 @@
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    0.27,
-    1.57,
-    0.9
+    0.245,
+    1.22,
+    1.2
    ],
    "r": [
-    0.07,
-    0.08,
-    0.045
+    0.045,
+    0.05,
+    0.065
    ],
    "color": "eye",
    "seg": [
     10,
-    6
+    8
    ],
    "rot": [
     0,
-    30,
+    10,
     0
    ],
    "eye": true,
@@ -378,23 +712,23 @@
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    -0.27,
-    1.57,
-    0.9
+    -0.245,
+    1.22,
+    1.2
    ],
    "r": [
-    0.07,
-    0.08,
-    0.045
+    0.045,
+    0.05,
+    0.065
    ],
    "color": "eye",
    "seg": [
     10,
-    6
+    8
    ],
    "rot": [
     0,
-    -30,
+    -10,
     0
    ],
    "eye": true,
@@ -405,14 +739,14 @@
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    0.24500000000000002,
-    1.6,
-    0.945
+    0.285,
+    1.245,
+    1.225
    ],
    "r": [
-    0.018,
-    0.018,
-    0.012
+    0.014,
+    0.014,
+    0.014
    ],
    "color": "glint",
    "seg": [
@@ -427,14 +761,14 @@
    "group": "head",
    "shape": "ellipsoid",
    "c": [
-    -0.29500000000000004,
-    1.6,
-    0.945
+    -0.285,
+    1.245,
+    1.225
    ],
    "r": [
-    0.018,
-    0.018,
-    0.012
+    0.014,
+    0.014,
+    0.014
    ],
    "color": "glint",
    "seg": [
@@ -451,17 +785,17 @@
    "c": [
     0,
     0.1,
-    0
+    -0.05
    ],
    "r": [
-    1.08,
-    0.16,
-    1.2
+    0.95,
+    0.12,
+    1.55
    ],
    "color": "cushion",
    "seg": [
     20,
-    8
+    6
    ]
   },
   {
@@ -469,14 +803,14 @@
    "group": "mug",
    "shape": "cylinder",
    "c": [
-    0,
-    0.21,
-    1.5
+    0.5,
+    0.15,
+    1.6
    ],
    "r": [
-    0.2,
-    0.21,
-    0.2
+    0.14,
+    0.15,
+    0.14
    ],
    "color": "mug",
    "seg": [
@@ -489,14 +823,14 @@
    "group": "mug",
    "shape": "cylinder",
    "c": [
-    0,
-    0.415,
-    1.5
+    0.5,
+    0.296,
+    1.6
    ],
    "r": [
-    0.17,
-    0.01,
-    0.17
+    0.118,
+    0.008,
+    0.118
    ],
    "color": "cocoa",
    "seg": [
@@ -510,14 +844,14 @@
    "group": "mug",
    "shape": "ellipsoid",
    "c": [
-    0.22,
-    0.22,
-    1.5
+    0.66,
+    0.16,
+    1.6
    ],
    "r": [
-    0.07,
-    0.11,
-    0.045
+    0.05,
+    0.08,
+    0.035
    ],
    "color": "mug",
    "seg": [
@@ -531,65 +865,86 @@
    "shape": "box",
    "c": [
     0,
-    0.64,
-    1.08
+    0.015,
+    1.82
    ],
    "r": [
-    0.32,
-    0.22,
-    0.045
+    0.34,
+    0.015,
+    0.24
    ],
    "rot": [
-    -10,
+    0,
     0,
     0
    ],
-   "color": "book",
-   "bias": 0.1
+   "color": "book"
   },
   {
-   "name": "bookBand",
+   "name": "pageL",
    "group": "book",
    "shape": "box",
    "c": [
-    0,
-    0.707,
-    1.116
+    -0.155,
+    0.045,
+    1.82
    ],
    "r": [
-    0.32,
-    0.035,
-    0.004
+    0.155,
+    0.02,
+    0.22
    ],
    "rot": [
-    -10,
     0,
-    0
+    0,
+    7
    ],
-   "color": "bookBand",
-   "bias": 0.12
+   "color": "pages",
+   "bias": 0.02
+  },
+  {
+   "name": "pageR",
+   "group": "book",
+   "shape": "box",
+   "c": [
+    0.155,
+    0.045,
+    1.82
+   ],
+   "r": [
+    0.155,
+    0.02,
+    0.22
+   ],
+   "rot": [
+    0,
+    0,
+    -7
+   ],
+   "color": "pages",
+   "bias": 0.02
   }
  ],
  "breath": {
   "body": {
    "s": [
-    0.04,
-    0.06,
-    0.03
+    0.035,
+    0.05,
+    0.015
    ]
   },
   "head": {
    "t": [
     0,
-    0.06,
-    0.01
+    0.03,
+    0
    ]
   }
  },
  "poses": {
   "idle": {
-   "about": "The character sheet's rest pose: awake, calm, blinking.",
-   "eyes": 0.85,
+   "about": "The character sheet's rest pose: standing, calm, blinking.",
+   "eyes": 0.8,
    "blink": true,
    "breath": {
     "period": 4.5,
@@ -598,15 +953,15 @@
    "groups": {
     "head": {
      "r": [
+      8,
       0,
-      0,
-      4
+      0
      ]
     }
    }
   },
   "peek": {
-   "about": "Nudge: Cappy looks up from a warm mug. Ships as a still in the notification.",
+   "about": "Nudge: Cappy lifts its head from a warm mug and looks at you. Ships as a still in the notification.",
    "eyes": 1,
    "blink": true,
    "props": [
@@ -619,30 +974,65 @@
    "groups": {
     "head": {
      "r": [
-      -8,
-      0,
-      10
+      -6,
+      28,
+      0
      ]
     }
    }
   },
   "breathe": {
-   "about": "Breathing: eyes closed on a cushion. The app drives breath from breathPhase(), 4 s in, 4 s hold, 6 s out.",
-   "eyes": 0.1,
+   "about": "Breathing: lying on a cushion, eyes closed. The app drives breath from breathPhase(), 4 s in, 4 s hold, 6 s out.",
+   "eyes": 0.08,
    "props": [
     "cushion"
    ],
    "root": {
     "t": [
      0,
-     0.22,
+     -0.02,
      0
     ]
    },
    "groups": {
+    "legFL": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legFR": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legBL": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legBR": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "body": {
+     "s": [
+      1.03,
+      0.92,
+      1
+     ]
+    },
     "head": {
      "r": [
-      -4,
+      6,
       0,
       0
      ]
@@ -650,8 +1040,8 @@
    }
   },
   "read": {
-   "about": "Activities: Cappy holds a small book.",
-   "eyes": 0.5,
+   "about": "Activities: lying down over an open book.",
+   "eyes": 0.45,
    "blink": true,
    "props": [
     "book"
@@ -660,48 +1050,66 @@
     "period": 4.5,
     "amp": 0.25
    },
+   "root": {
+    "t": [
+     0,
+     -0.22,
+     0
+    ]
+   },
    "groups": {
+    "legFL": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legFR": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legBL": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "legBR": {
+     "s": [
+      1,
+      0.3,
+      1
+     ]
+    },
+    "body": {
+     "s": [
+      1.03,
+      0.92,
+      1
+     ]
+    },
     "head": {
      "r": [
-      8,
+      28,
       0,
       0
      ],
      "t": [
       0,
-      -0.02,
+      -0.04,
       0
-     ]
-    },
-    "legFL": {
-     "r": [
-      -80,
-      0,
-      22
-     ],
-     "s": [
-      1,
-      1.45,
-      1
-     ]
-    },
-    "legFR": {
-     "r": [
-      -80,
-      0,
-      -22
-     ],
-     "s": [
-      1,
-      1.45,
-      1
      ]
     }
    }
   },
   "sleep": {
-   "about": "Home: curled up asleep. Never reacts to the numbers.",
-   "eyes": 0.1,
+   "about": "Home: lying down, chin on the ground, asleep. Never reacts to the numbers.",
+   "eyes": 0.08,
    "breath": {
     "period": 6,
     "amp": 0.5
@@ -709,62 +1117,62 @@
    "root": {
     "t": [
      0,
-     -0.09,
+     -0.22,
      0
     ]
    },
    "groups": {
-    "body": {
-     "s": [
-      1.04,
-      0.9,
-      1
-     ]
-    },
-    "head": {
-     "r": [
-      24,
-      0,
-      8
-     ],
-     "t": [
-      0,
-      -0.22,
-      0.02
-     ]
-    },
     "legFL": {
      "s": [
       1,
-      0.45,
+      0.3,
       1
      ]
     },
     "legFR": {
      "s": [
       1,
-      0.45,
+      0.3,
       1
      ]
     },
     "legBL": {
      "s": [
       1,
-      0.45,
+      0.3,
       1
      ]
     },
     "legBR": {
      "s": [
       1,
-      0.45,
+      0.3,
       1
+     ]
+    },
+    "body": {
+     "s": [
+      1.03,
+      0.92,
+      1
+     ]
+    },
+    "head": {
+     "r": [
+      26,
+      -8,
+      0
+     ],
+     "t": [
+      0,
+      -0.08,
+      0
      ]
     }
    }
   },
   "wave": {
-   "about": "Onboarding: hello.",
+   "about": "Onboarding: looks at you and lifts a front paw hello.",
    "eyes": 1,
    "blink": true,
    "breath": {
@@ -775,30 +1183,20 @@
     "head": {
      "r": [
       -4,
-      0,
-      6
+      30,
+      0
      ]
     },
     "legFL": {
      "r": [
-      -20,
+      -55,
       0,
-      140
-     ],
-     "t": [
-      0.24,
-      0.16,
-      0.05
-     ],
-     "s": [
-      1,
-      1.3,
-      1
+      8
      ],
      "swing": {
-      "axis": 2,
-      "deg": -18,
-      "period": 1.1
+      "axis": 0,
+      "deg": 12,
+      "period": 1.2
      }
     }
    }

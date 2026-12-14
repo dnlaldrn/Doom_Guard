@@ -64,34 +64,46 @@ function makeCappy(model) {
   }
 
   // Model-space geometry per part. Eye parts keep their unit shape: they squash per frame.
+  // Fur shading: a part may darken towards its top (over) and lighten towards its belly (under),
+  // chosen by the model-space normal, so the colour stays put as Cappy moves.
+  const ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const parts = model.parts.map((p) => {
     const s = shape(p.shape, p.seg, p.round), R = rot(p.rot), r = p.r;
-    const place = (sy) => ({
-      P: s.P.map((v) => { const q = mul(R, [v[0] * r[0], v[1] * r[1] * sy, v[2] * r[2]]); return [q[0] + p.c[0], q[1] + p.c[1], q[2] + p.c[2]]; }),
-      N: s.N.map((n) => norm(mul(R, [n[0] / r[0], n[1] / (r[1] * sy), n[2] / r[2]]))),
-    });
-    return { ...p, base: hex(model.palette[p.color]), T: s.T, place, ...place(1) };
+    const base = hex(model.palette[p.color]);
+    const over = p.over && hex(model.palette[p.over]), under = p.under && hex(model.palette[p.under]);
+    const tint = (n) => {
+      let c = base;
+      if (over) { const k = ramp(0.35, 0.95, n[1]); c = c.map((v, i) => lerp(v, over[i], k)); }
+      if (under) { const k = ramp(0.0, -0.75, n[1]); c = c.map((v, i) => lerp(v, under[i], k)); }
+      return c;
+    };
+    const place = (sy) => {
+      const N = s.N.map((n) => norm(mul(R, [n[0] / r[0], n[1] / (r[1] * sy), n[2] / r[2]])));
+      return {
+        P: s.P.map((v) => { const q = mul(R, [v[0] * r[0], v[1] * r[1] * sy, v[2] * r[2]]); return [q[0] + p.c[0], q[1] + p.c[1], q[2] + p.c[2]]; }),
+        N, B: N.map(tint),
+      };
+    };
+    return { ...p, base, T: s.T, place, ...place(1) };
   });
 
   // Parts in one group never move against each other, so a triangle buried inside a neighbour is never seen.
-  // Dropping those once makes overlaps (snout in head, nose in snout) clean without a depth buffer.
+  // Dropping those once makes overlaps (snout in head, chest in torso) clean without a depth buffer. A triangle
+  // goes only when all three corners are buried, so the seam keeps both skins and never opens a gap.
   // Eyes and glints squash per frame, so they are left out of this.
   const inside = (q, p) => {
     const R = rot(q.rot), d = [p[0] - q.c[0], p[1] - q.c[1], p[2] - q.c[2]];
     const l = [R[0] * d[0] + R[3] * d[1] + R[6] * d[2], R[1] * d[0] + R[4] * d[1] + R[7] * d[2], R[2] * d[0] + R[5] * d[1] + R[8] * d[2]];
     const u = l.map((x, i) => Math.abs(x / q.r[i]));
-    if (q.shape === 'box') return Math.max(...u) < 0.9;
-    if (q.shape === 'cylinder') return u[0] * u[0] + u[2] * u[2] < 0.8 && u[1] < 0.9;
+    if (q.shape === 'box') return Math.max(...u) < 1;
+    if (q.shape === 'cylinder') return u[0] * u[0] + u[2] * u[2] < 1 && u[1] < 1;
     const e = q.round || 1;
-    return u.reduce((s, x) => s + Math.pow(x, 2 / e), 0) < 0.8;
+    return u.reduce((s, x) => s + Math.pow(x, 2 / e), 0) < 1;
   };
   for (const p of parts) {
     if (p.eye || p.glint) continue;
     const others = parts.filter((q) => q !== p && q.group === p.group && !q.eye && !q.glint);
-    p.T = p.T.filter(([a, b, c]) => {
-      const m = [0, 1, 2].map((i) => (p.P[a][i] + p.P[b][i] + p.P[c][i]) / 3);
-      return !others.some((q) => inside(q, m));
-    });
+    p.T = p.T.filter((t) => !others.some((q) => t.every((v) => inside(q, p.P[v]))));
   }
 
   const ZERO = { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
@@ -154,7 +166,7 @@ function makeCappy(model) {
         const lit = [0, 1, 2].map((c) => mode.ambient + mode.key * Math.max(0, dot(n, K)) * kc[c] + mode.fill * Math.max(0, dot(n, F)) * fc[c]);
         const rim = mode.rim * Math.pow(1 - Math.max(0, dot(n, toCam)), 3);
         const ao = 0.7 + 0.3 * Math.min(1, Math.max(0, w[1] / 0.5));
-        const col = [0, 1, 2].map((c) => Math.min(1, (part.base[c] * lit[c] * ao + rim * rc[c]) * mode.exposure));
+        const col = [0, 1, 2].map((c) => Math.min(1, (geo.B[i][c] * lit[c] * ao + rim * rc[c]) * mode.exposure));
         return { x: f * v[0] / depth / aspect, y: f * v[1] / depth, z: depth, v, col };
       });
       for (const [a, b2, c] of part.T) {
