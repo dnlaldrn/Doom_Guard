@@ -74,7 +74,13 @@ rim light.
 | Activities | read | 184 dp, between the app bar and the list | always night | blink | yes |
 
 On Home, Cappy is the same every day, whatever the numbers. The blinds stay the signature: on Breathing they
-become the window behind Cappy, in the bedroom-at-night setting DESIGN.md already describes.
+become the window behind Cappy, in the bedroom-at-night setting DESIGN.md already describes. (The Home
+artboard on the design canvas breathes so the pose can be seen. In the app, Home draws once.)
+
+**This amends the written design system.** DESIGN.md says Onboarding shows the launcher mark: Cappy replaces
+it. DESIGN.md makes the Blinds painter the place where moments of calm are drawn: on Breathing, Cappy now
+shares that moment with the blinds. PRODUCT.md says no illustrations or brand assets exist. Stage 5 (§9)
+updates all three.
 
 ## 6. How it's built
 
@@ -116,10 +122,13 @@ straight translation:
   On release, both spring back.
 
 **Notification still.** Render the `peek` pose once, at 256 × 256 px on a transparent background with night
-lighting. Use a small Dart script that calls `PictureRecorder` → `toImage` → PNG. Check the PNG in as
+lighting. Do it in a `flutter test` that draws with the real painter through `PictureRecorder` → `toImage` →
+PNG and writes the file. A plain `dart run` script can't use `dart:ui`. Check the PNG in as
 `android/app/src/main/res/drawable-nodpi/cappy_peek.png`, and set
 `largeIcon: DrawableResourceAndroidBitmap('cappy_peek')` in `showNudge` (`lib/nudge/notifications.dart`).
-That works from the watcher isolate, because nothing is drawn at runtime. The small status-bar icon stays
+That works from the watcher isolate, because nothing is drawn at runtime. The drawable is named only from
+Dart, so add `@drawable/cappy_peek` to `tools:keep` in `android/app/src/main/res/raw/keep.xml`, next to
+`ic_stat_nudge`. Without it, release resource shrinking removes the picture. The small status-bar icon stays
 the slatted disc, which Android requires to be a one-colour silhouette.
 
 **Failure.** If the JSON fails to load or parse, the Cappy widget renders nothing (`SizedBox` of the same
@@ -154,7 +163,8 @@ static pose under Remove animations. Text and controls are unchanged, so system 
 | 1. Port | `cappy_model.dart` and `cappy_frame.dart` plus the unit tests in §8 | Tests pass. A debug screen shows all six poses and they match the design canvas |
 | 2. Breathing | Cappy on Breathing, driven by `open` | Device checks in §8 pass |
 | 3. Other screens | Onboarding, Activities, Home | Each matches its artboard. Home doesn't repaint at rest |
-| 4. Nudge still | Generate `cappy_peek.png`, wire `largeIcon` | The nudge shows Cappy on both phones |
+| 4. Nudge still | Generate `cappy_peek.png`, wire `largeIcon`, extend `keep.xml` | The nudge shows Cappy on both phones in a release build |
+| 5. Docs | DESIGN.md: a Cappy section plus amended Mark and Blinds entries. Also `.impeccable/design.json` and PRODUCT.md (brand assets now exist) | The docs describe what ships |
 
 ## 10. Risks
 
