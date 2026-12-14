@@ -52,8 +52,9 @@ mode counts as bedtime, as it does for nudges.
 - It goes on its own channel, "Bedtime check-ins", with high importance (heads-up), no sound and no
   vibration. `timeoutAfter` is 60 s, so an ignored question clears itself.
 - It uses its own notification id, separate from the nudge's, and the `cappy_peek` large icon.
-- Tapping the body opens DoomTrack as any notification does (an Android constraint). The payload is
-  `/home`. Swiping it away is how you ignore it.
+- Tapping the body opens DoomTrack as any notification does (an Android constraint). The payload is the
+  session key, which the action handler needs. The app navigates only on payloads that start with `/`, so
+  this tap just opens the app. Swiping it away is how you ignore it.
 
 **The choice.**
 - A top-level `@pragma('vm:entry-point')` background response handler, set through `initNotifications`'
