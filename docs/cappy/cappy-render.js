@@ -1,7 +1,8 @@
-// Cappy renderer: CPU lighting into vertex colours, back-face culling and a back-to-front triangle sort,
-// then plain coloured triangles with no depth buffer. This is what Flutter's Canvas.drawVertices can do,
-// so the app's Dart port is a straight translation.
-function makeCappy(model) {
+// Cappy renderer: CPU lighting into vertex colours and back-face culling, then plain coloured triangles
+// with a depth buffer and anti-aliasing. The app ships pictures rendered from this, so it only has to look
+// right here. (The back-to-front sort and part bias date from a live drawVertices plan; harmless now.)
+// detail multiplies every part's mesh segments: 1 for live views, 2 or more for exported pictures.
+function makeCappy(model, detail = 1) {
   const D = Math.PI / 180;
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const rot = (r) => {
@@ -68,7 +69,7 @@ function makeCappy(model) {
   // chosen by the model-space normal, so the colour stays put as Cappy moves.
   const ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const parts = model.parts.map((p) => {
-    const s = shape(p.shape, p.seg, p.round), R = rot(p.rot), r = p.r;
+    const s = shape(p.shape, p.seg && p.seg.map((n) => Math.max(1, Math.round(n * detail))), p.round), R = rot(p.rot), r = p.r;
     const base = hex(model.palette[p.color]);
     const over = p.over && hex(model.palette[p.over]), under = p.under && hex(model.palette[p.under]);
     const tint = (n) => {
@@ -121,7 +122,7 @@ function makeCappy(model) {
   // Same timing as breathPhase() in breathing_screen.dart: 4 s in, 4 s hold, 6 s out. Returns 0..1.
   const breathPhase = (sec) => { const t = sec % 14; return t < 4 ? t / 4 : t < 8 ? 1 : 1 - (t - 8) / 6; };
 
-  // state: { pose, time (s), dt (s), yaw, pitch (deg, added to the camera's), aspect, night, breath (0..1 or null), still }
+  // state: { pose, time (s), dt (s), yaw, pitch (deg, added to the camera's), aspect, zoom, night, breath (0..1 or null), still }
   function frame(st) {
     const tg = target(st.pose);
     if (!cur) cur = clone(tg);
@@ -141,7 +142,9 @@ function makeCappy(model) {
     const V = mul.bind(null, rot([cam.pitch + (st.pitch || 0), 0, 0]));
     const Y = rot([0, cam.yaw + (st.yaw || 0), 0]);
     const view = (p) => V(mul(Y, [p[0] - cam.target[0], p[1] - cam.target[1], p[2] - cam.target[2]]));
-    const f = 1 / Math.tan(cam.fov * D / 2), dist = cam.distance, aspect = st.aspect || 1;
+    const f = (st.zoom || 1) / Math.tan(cam.fov * D / 2), dist = cam.distance, aspect = st.aspect || 1;
+    // Depth for the depth buffer: 1/d is linear across the screen, so it interpolates correctly.
+    const zn = 1 / (dist - 4), zf = 1 / (dist + 4), zc = (d) => 2 * (zn - 1 / d) / (zn - zf) - 1;
 
     const tris = [];
     const shown = new Set(pose.props || []);
@@ -167,7 +170,7 @@ function makeCappy(model) {
         const rim = mode.rim * Math.pow(1 - Math.max(0, dot(n, toCam)), 3);
         const ao = 0.7 + 0.3 * Math.min(1, Math.max(0, w[1] / 0.5));
         const col = [0, 1, 2].map((c) => Math.min(1, (geo.B[i][c] * lit[c] * ao + rim * rc[c]) * mode.exposure));
-        return { x: f * v[0] / depth / aspect, y: f * v[1] / depth, z: depth, v, col };
+        return { x: f * v[0] / depth / aspect, y: f * v[1] / depth, z: depth, zc: zc(depth), v, col };
       });
       for (const [a, b2, c] of part.T) {
         const A = vs[a], B = vs[b2], C = vs[c];
@@ -195,32 +198,35 @@ function makeCappy(model) {
         [proj(view([Math.cos(a1) * 1.05, 0.002, 0.2 + Math.sin(a1) * 1.25])), [0, 0, 0, 0]]);
     }
     const count = shadow.length + tris.length * 3;
-    const pos = new Float32Array(count * 2), col = new Float32Array(count * 4);
+    const pos = new Float32Array(count * 3), col = new Float32Array(count * 4);
     let i = 0;
-    for (const [p, c] of shadow) { pos.set(p, i * 2); col.set(c, i * 4); i++; }
-    for (const t of tris) for (const v of [t.A, t.B, t.C]) { pos[i * 2] = v.x; pos[i * 2 + 1] = v.y; col.set([v.col[0], v.col[1], v.col[2], 1], i * 4); i++; }
-    return { pos, col, count, triangles: tris.length };
+    for (const [p, c] of shadow) { pos.set([p[0], p[1], 1], i * 3); col.set(c, i * 4); i++; }
+    for (const t of tris) for (const v of [t.A, t.B, t.C]) { pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.zc; col.set([v.col[0], v.col[1], v.col[2], 1], i * 4); i++; }
+    return { pos, col, count, shadowCount: shadow.length, triangles: tris.length };
   }
   return { frame, breathPhase, triangleBudget: parts.reduce((n, p) => n + p.T.length, 0) };
 }
 
-// Draws plain coloured triangles: no depth test, no lighting on the GPU.
+// Draws the shadow, then depth-tested coloured triangles. No lighting on the GPU.
 function makeTriangleCanvas(canvas) {
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: true });
+  const gl = canvas.getContext('webgl', { antialias: true, depth: true, premultipliedAlpha: false, alpha: true, preserveDrawingBuffer: true });
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute vec4 c;varying vec4 v;void main(){gl_Position=vec4(p,0.,1.);v=c;}'));
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec4 c;varying vec4 v;void main(){gl_Position=vec4(p,1.);v=c;}'));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}'));
   gl.linkProgram(prog); gl.useProgram(prog);
   const pb = gl.createBuffer(), cb = gl.createBuffer(), pl = gl.getAttribLocation(prog, 'p'), cl = gl.getAttribLocation(prog, 'c');
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   return (out) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, out.pos, gl.STREAM_DRAW);
-    gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferData(gl.ARRAY_BUFFER, out.col, gl.STREAM_DRAW);
     gl.enableVertexAttribArray(cl); gl.vertexAttribPointer(cl, 4, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, out.count);
+    gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES, 0, out.shadowCount);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+    gl.drawArrays(gl.TRIANGLES, out.shadowCount, out.count - out.shadowCount);
   };
 }
