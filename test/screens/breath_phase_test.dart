@@ -52,15 +52,21 @@ void main() {
     expect(cappyBreath(tester), 0.0);
   });
 
-  testWidgets('fits a small phone at large text', (tester) async {
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-      home: MediaQuery.withClampedTextScaling(minScaleFactor: 1.3, maxScaleFactor: 1.3, child: const BreathingScreen()),
-      routes: {'/activities': (_) => const Text('a')},
-    ));
-    await tester.pump(const Duration(seconds: 1));
-    expect(tester.takeException(), isNull);
-  });
+  for (final scale in [1.15, 1.3]) {
+    testWidgets('fits a small phone with system bars at text scale $scale', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      // A real phone gives the status bar and 3-button navigation bar about 72dp.
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 48);
+      tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 48);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        home: MediaQuery.withClampedTextScaling(minScaleFactor: scale, maxScaleFactor: scale, child: const BreathingScreen()),
+        routes: {'/activities': (_) => const Text('a')},
+      ));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+      expect(tester.getBottomLeft(find.text('Skip')).dy, lessThanOrEqualTo(640 - 48)); // Skip stays above the nav bar
+    });
+  }
 }

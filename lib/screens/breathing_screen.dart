@@ -63,48 +63,65 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
                 width: double.infinity,
                 child: Column(
                   children: [
-                    const Spacer(),
-                    ExcludeSemantics(
-                      child: SizedBox(
-                        width: 300,
-                        height: 404,
-                        child: Stack(
+                    Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Positioned(
-                              left: 30,
-                              top: 0,
-                              child: Container(
-                                width: 240,
-                                height: 300,
-                                clipBehavior: Clip.antiAlias,
-                                decoration: BoxDecoration(
-                                  color: s.surfaceContainerLow,
-                                  borderRadius: BorderRadius.circular(28),
-                                ),
-                                child: Blinds(
-                                  bands: const [(0, 1)],
-                                  slats: 9,
-                                  height: 300,
-                                  // Capped below fully open and full amber: slats stay readable and the peak stays soft in the dark.
-                                  open: 0.12 + 0.68 * open,
-                                  lit: Color.lerp(s.primaryContainer, s.primary, 0.85 * open),
+                            // On a short phone with large text the art scales down, so Skip stays on screen.
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: ExcludeSemantics(
+                                  child: SizedBox(
+                                    width: 300,
+                                    height: 404,
+                                    child: Stack(
+                                      children: [
+                                        Positioned(
+                                          left: 30,
+                                          top: 0,
+                                          child: Container(
+                                            width: 240,
+                                            height: 300,
+                                            clipBehavior: Clip.antiAlias,
+                                            decoration: BoxDecoration(
+                                              color: s.surfaceContainerLow,
+                                              borderRadius: BorderRadius.circular(28),
+                                            ),
+                                            child: Blinds(
+                                              bands: const [(0, 1)],
+                                              slats: 9,
+                                              height: 300,
+                                              // Capped below fully open and full amber: slats stay readable and the peak stays soft in the dark.
+                                              open: 0.12 + 0.68 * open,
+                                              lit: Color.lerp(s.primaryContainer, s.primary, 0.85 * open),
+                                            ),
+                                          ),
+                                        ),
+                                        // Cappy sits on a cushion in front of the window and breathes with the blinds.
+                                        Positioned(
+                                          left: 35,
+                                          top: 174,
+                                          child: Cappy(CappyPose.breathe, size: 230, breath: open),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                            // Cappy sits on a cushion in front of the window and breathes with the blinds.
-                            Positioned(left: 35, top: 174, child: Cappy(CappyPose.breathe, size: 230, breath: open)),
+                            const SizedBox(height: 24),
+                            Text(label, style: t.headlineMedium, semanticsLabel: label),
+                            const SizedBox(height: 8),
+                            Text(
+                              '$left s',
+                              style: t.bodyLarge!.copyWith(color: s.onSurfaceVariant, fontFeatures: tabular),
+                            ),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
-                    Text(label, style: t.headlineMedium, semanticsLabel: label),
-                    const SizedBox(height: 8),
-                    Text(
-                      '$left s',
-                      style: t.bodyLarge!.copyWith(color: s.onSurfaceVariant, fontFeatures: tabular),
-                    ),
-                    const Spacer(),
                     TextButton(
                       style: TextButton.styleFrom(foregroundColor: s.onSurfaceVariant),
                       onPressed: _finish,
