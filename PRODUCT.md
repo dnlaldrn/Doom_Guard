@@ -43,11 +43,11 @@ DoomTrack never blocks apps and never shames. It watches only the late-night win
 - Name: DoomTrack.
 - Voice: a gentle friend. Warm, calm, no guilt or scolding ("Time to wind down?"). Numbers are stated plainly, never as an accusation.
 - No medical claims anywhere: "may help you wind down", never "improves sleep".
-- No logo, colors or visual assets are committed yet.
+- Cappy, a cute front-view capybara (`lib/cappy.dart`, drawings in `docs/cappy/`), is the one committed illustration. No logo is committed yet.
 
 ## Evidence on Hand
 
-- No logo, illustrations or brand assets exist.
+- The Cappy illustrations exist (`docs/cappy/`). No logo exists.
 - No user testimonials or study results exist; none may be invented.
 - Real usage data appears only on a device with usage access granted.
 

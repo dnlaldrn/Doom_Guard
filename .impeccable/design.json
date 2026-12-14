@@ -73,6 +73,12 @@
       "css": ".ds-approw { display: flex; align-items: center; gap: 12px; padding: 8px 0; font: 400 16px/24px Roboto, sans-serif; color: #F3E7D7; background: #120D09; } .ds-avatar { width: 40px; height: 40px; border-radius: 12px; background: #33251A; color: #B9AB99; display: grid; place-items: center; font: 500 16px/24px Roboto, sans-serif; } .ds-approw-main { flex: 1; } .ds-approw-line { display: flex; justify-content: space-between; } .ds-approw-dur { color: #B9AB99; font-variant-numeric: tabular-nums; } .ds-meter { margin-top: 6px; height: 4px; border-radius: 2px; background: #33251A; overflow: hidden; } .ds-meter-fill { height: 100%; background: #FFA62B; border-radius: 2px; }"
     },
     {
+      "name": "Cappy",
+      "kind": "custom",
+      "refersTo": "night-ash",
+      "description": "DoomTrack's capybara, drawn in code by CappyPainter (lib/cappy.dart) from docs/cappy/*.svg. Front view, flat 2D, never amber, decorative, the same whatever the numbers. Onboarding wave 168dp, Home sleep 116dp, Breathing breathe 230dp (breathes with the blinds), Activities read 160dp, nudge large icon peek."
+    },
+    {
       "name": "Blinds",
       "kind": "custom",
       "refersTo": "night-sodium",
@@ -109,6 +115,7 @@
       { "name": "The Tonal Lift Rule", "body": "Separate surfaces by tone, never by shadow.", "section": "elevation" }
     ],
     "dos": [
+      "Do keep Cappy front-facing, out of amber, decorative, and unchanged by the numbers.",
       "Do use amber only for after-bedtime time, today, and selection (The Three Meanings Rule).",
       "Do use `inkButton` for every primary action: Ash Tile at night, ink by day.",
       "Do route every warning through the error roles as a streetlight-blue alert card.",

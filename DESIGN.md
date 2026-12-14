@@ -268,12 +268,20 @@ A standard M3 app bar on the surface colour with an ink title. Actions are round
 ### Blinds (signature)
 Streetlight seen through blind slats. Horizontal capsule slats (5 by default) are painted in the highest surface step. Each band, given as start and end fractions of the width, is lit in amber across every slat, with a minimum width of 2dp so short sessions stay visible. `open` sets how much of each slat's pitch is visible (clamped to 5–100%).
 - **Home, last-night card:** five slats, 72dp tall, each after-bedtime session drawn at its true time and length on the bedtime window. Three faint-ink tick times sit below, and the longest session is named underneath in dim ink.
-- **Breathing:** nine slats in a 240×300dp panel (28dp radius, surface-container-low), always in the night scheme. The slats open over the 4s in-breath, stay open through the 4s hold and close over the 6s out-breath. Openness runs from 12% to 80%, and the colour blends from Ember towards amber. The 60s exercise timer keeps running when Remove animations is on. In that mode the slats cut between three states (half open, open, closed) and the phase text carries the guidance.
-- **Mark:** onboarding shows the launcher mark in miniature, a 64dp night-ground circle with a slatted amber disc, in both themes.
+- **Breathing:** nine slats in a 240×300dp panel (28dp radius, surface-container-low), always in the night scheme. The slats open over the 4s in-breath, stay open through the 4s hold and close over the 6s out-breath. Openness runs from 12% to 80%, and the colour blends from Ember towards amber. The 60s exercise timer keeps running when Remove animations is on. In that mode the slats cut between three states (half open, open, closed) and the phase text carries the guidance. Cappy sits on a cushion in front of the panel's lower part and breathes with it (see Cappy).
+- **Mark:** the slatted disc is the launcher icon (see Android surfaces). Onboarding shows Cappy waving in its place (see Cappy).
+
+### Cappy
+DoomTrack's capybara, drawn in code by `CappyPainter` (`lib/cappy.dart`) from the reference drawings in `docs/cappy/*.svg`. Front view only, flat 2D: a round body with a lighter belly, a big soft snout with a wide flat nose, small eyes set high, little ears and rosy cheeks.
+- **Palette:** fur `#A0734C`, belly `#B88E66`, snout and paws `#8F6443`, ears and feet `#7B5638`, cheeks `#C48A72`. Never amber.
+- **Where:** Onboarding `wave` (168dp, in place of the mark), Home `sleep` (116dp, beside today's total), Breathing `breathe` (230dp, on a cushion in front of the panel), Activities `read` (160dp, above the list), and the nudge's large icon `peek`.
+- **Motion:** only on Breathing, where the body swells with the blinds' `open` value. Under Remove animations Cappy follows the blinds' three cut states.
+- **Scheme:** Cappy follows the screen's theme; the ground shadow is darker at night.
+- **Rules:** decorative (`ExcludeSemantics`), and the same whatever the numbers: Cappy never reacts to usage.
 
 ### Android surfaces
 - **Launcher:** an adaptive vector icon made of a slatted amber disc on night-ground. The same foreground is used as the monochrome layer.
-- **Notifications:** the small icon is the slatted disc as a white silhouette. The bedtime nudge uses the amber accent, its own group key and expandable big text. The persistent watcher notification uses the ash accent.
+- **Notifications:** the small icon is the slatted disc as a white silhouette. The bedtime nudge uses the amber accent, its own group key and expandable big text. The persistent watcher notification uses the ash accent. The nudge's large icon is Cappy holding a mug (`cappy_peek`), painted from `CappyPainter` by `test/tool/cappy_peek_png_test.dart`.
 - **Launch window:** a plain fill of concrete by day and night-ground at night, with no splash mark.
 
 ## Do's and Don'ts
@@ -287,6 +295,7 @@ Streetlight seen through blind slats. Horizontal capsule slats (5 by default) ar
 - **Do** use Rounded Material icons.
 - **Do** keep anything opened from a nudge in the night scheme.
 - **Do** make the Blinds painter the place where time-of-night data and moments of calm are drawn.
+- **Do** keep Cappy front-facing, out of amber, decorative, and unchanged by the numbers.
 - **Do** give any animated guidance a text equivalent and a cut-state version for Remove animations.
 
 ### Don't:
