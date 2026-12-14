@@ -30,4 +30,4 @@ Phone 1: ____________ (brand/model, Android version)  Phone 2: ____________
 | 6.2 | Hardening | Without the battery exemption: the "Nudges may be unreliable" banner shows; Fix opens the system prompt | | |
 | 6.3 | Hardening | Screen off 30 min in demo mode, unlock, open Instagram: nudge still arrives | | |
 | 6.4 | Hardening | Reboot the phone (don't open DoomTrack), open Instagram in demo mode: nudge arrives | | |
-| 7.1 | Intention check | Demo mode on, open Instagram: within ~15 s "How long do you plan to stay?" shows 5/15/30 min; tap 5 min: no nudge at 30 s, then "You said 5 min on Instagram…" about 5 minutes in; next session, swipe the question away: the normal 30 s nudge | | |
+| 7.1 | Intention check | Demo mode on, open Instagram: within ~15 s "How long do you plan to stay?" shows 5/15/30 min; tap 5 min: no nudge at 30 s, then "You said 5 min on Instagram…" about 5 minutes in; next session, swipe the question away: the normal 30 s nudge; already scrolling past the limit when bedtime starts: no question, only the normal nudge | | |

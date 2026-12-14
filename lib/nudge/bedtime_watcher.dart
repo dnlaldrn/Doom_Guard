@@ -38,7 +38,7 @@ class _BedtimeTaskHandler extends TaskHandler {
       final current = sessions.isNotEmpty && sessions.last.endMs == nowMs ? sessions.last : null;
       if (current == null) return;
       final key = NudgeDecider.keyOf(current);
-      if (s.askIntention && _decider.shouldAsk(current: current, inBedtime: true)) {
+      if (s.askIntention && _decider.shouldAsk(current: current, inBedtime: true, nowMs: nowMs, limitSec: s.effectiveLimitSec)) {
         await showIntentionQuestion(current.appName, key);
       }
       // A "5/15/30 min" answer replaces the limit for this session only.

@@ -14,8 +14,9 @@ class NudgeDecider {
     return true;
   }
 
-  bool shouldAsk({required Session? current, required bool inBedtime}) {
-    if (current == null || !inBedtime) return false;
+  bool shouldAsk({required Session? current, required bool inBedtime, required int nowMs, required int limitSec}) {
+    // Only while the normal limit hasn't passed: if the nudge is already due, "how long?" would contradict it.
+    if (current == null || !inBedtime || nowMs - current.startMs >= limitSec * 1000) return false;
     final key = keyOf(current);
     if (key == _askedKey) return false;
     _askedKey = key;
