@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../cappy.dart';
 import '../settings/settings.dart';
 import '../tracking/usage_event.dart';
 import '../tracking/usage_repository.dart';
@@ -44,7 +45,11 @@ class _DebugScreenState extends State<DebugScreen> {
         appBar: AppBar(title: const Text('Debug'), actions: [IconButton(onPressed: _refresh, icon: const Icon(Icons.refresh))]),
         body: ListView(
           padding: const EdgeInsets.all(12),
-          children: [for (final l in _lines) Text(l, style: const TextStyle(fontFamily: 'monospace', fontSize: 12))],
+          children: [
+            // Temporary: Cappy's six poses, to compare with docs/cappy/*.svg. Removed once Cappy ships.
+            Wrap(spacing: 8, runSpacing: 8, children: [for (final p in CappyPose.values) Cappy(p, size: 116)]),
+            for (final l in _lines) Text(l, style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+          ],
         ),
       );
 }
