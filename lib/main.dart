@@ -16,14 +16,14 @@ final navigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initNotifications((payload) {
-    if (payload != null) navigatorKey.currentState?.pushNamed(payload);
+    if (isRoutePayload(payload)) navigatorKey.currentState?.pushNamed(payload!);
   });
   final onboarded = (await SharedPreferences.getInstance()).getBool('onboarded') ?? false;
   if (onboarded) await startWatcher();
   final coldStartRoute = await launchPayload(); // nudge tapped while the app was closed
   runApp(DoomTrackApp(initialRoute: onboarded ? '/home' : '/onboarding'));
-  if (coldStartRoute != null) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => navigatorKey.currentState?.pushNamed(coldStartRoute));
+  if (isRoutePayload(coldStartRoute)) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => navigatorKey.currentState?.pushNamed(coldStartRoute!));
   }
 }
 

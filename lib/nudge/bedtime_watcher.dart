@@ -6,6 +6,7 @@ import '../settings/settings.dart';
 import '../tracking/session_builder.dart';
 import '../tracking/tracked_apps.dart';
 import '../tracking/usage_source.dart';
+import 'intention.dart';
 import 'notifications.dart';
 import 'nudge_decider.dart';
 
@@ -35,8 +36,18 @@ class _BedtimeTaskHandler extends TaskHandler {
       final sessions = buildSessions(await queryEvents(nowMs - kLookbackMs, nowMs),
           windowEndMs: nowMs, appNames: kDefaultTrackedApps, onlyPackages: s.tracked);
       final current = sessions.isNotEmpty && sessions.last.endMs == nowMs ? sessions.last : null;
-      if (_decider.shouldNudge(current: current, nowMs: nowMs, limitSec: s.effectiveLimitSec, inBedtime: true)) {
-        await showNudge(current!.appName, ((nowMs - current.startMs) / 60000).ceil());
+      if (current == null) return;
+      final key = NudgeDecider.keyOf(current);
+      if (s.askIntention && _decider.shouldAsk(current: current, inBedtime: true)) {
+        await showIntentionQuestion(current.appName, key);
+      }
+      // A "5/15/30 min" answer replaces the limit for this session only.
+      final intention = await loadIntention();
+      final chosen = intention != null && intention.sessionKey == key;
+      final limitSec = limitFor(key, intention, s.effectiveLimitSec);
+      if (_decider.shouldNudge(current: current, nowMs: nowMs, limitSec: limitSec, inBedtime: true)) {
+        await showNudge(current.appName, ((nowMs - current.startMs) / 60000).ceil(),
+            intendedMin: chosen ? intention.minutes : null);
       }
     } finally {
       _busy = false;
