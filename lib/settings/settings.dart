@@ -31,8 +31,9 @@ class Settings {
   int limitMin;
   Set<String> tracked;
   bool demoMode;
+  bool askIntention; // ask "How long do you plan to stay?" when a tracked app opens at bedtime
 
-  Settings({this.bedtime = kDefaultBedtime, this.limitMin = 10, Set<String>? tracked, this.demoMode = false})
+  Settings({this.bedtime = kDefaultBedtime, this.limitMin = 10, Set<String>? tracked, this.demoMode = false, this.askIntention = true})
       : tracked = tracked ?? kDefaultTrackedApps.keys.toSet();
 
   int get effectiveLimitSec => demoMode ? 30 : limitMin * 60;
@@ -48,6 +49,7 @@ class SettingsStore {
       limitMin: p.getInt('limitMin') ?? 10,
       tracked: p.getStringList('tracked')?.toSet(),
       demoMode: p.getBool('demoMode') ?? false,
+      askIntention: p.getBool('askIntention') ?? true,
     );
   }
 
@@ -58,5 +60,6 @@ class SettingsStore {
     await p.setInt('limitMin', s.limitMin);
     await p.setStringList('tracked', s.tracked.toList());
     await p.setBool('demoMode', s.demoMode);
+    await p.setBool('askIntention', s.askIntention);
   }
 }

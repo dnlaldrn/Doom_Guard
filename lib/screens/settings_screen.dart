@@ -97,6 +97,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onChanged: (v) => _update((s) => s.limitMin = v.round()),
                   ),
                 ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.help_outline_rounded),
+                  title: const Text('Ask how long first'),
+                  subtitle: const Text('When a tracked app opens at bedtime'),
+                  value: s.askIntention,
+                  onChanged: (on) => _update((s) => s.askIntention = on),
+                ),
                 _section('Tracked apps'),
                 if (_installed.isEmpty)
                   const ListTile(

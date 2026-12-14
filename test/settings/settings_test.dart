@@ -46,4 +46,14 @@ void reviewFixes() {
     final (start, end) = bedtimeWindowFor(DateTime(2026, 11, 5), const Bedtime(1380, 1380));
     expect(end, start);
   });
+
+  test('askIntention defaults to on', () async {
+    SharedPreferences.setMockInitialValues({});
+    expect((await SettingsStore.load()).askIntention, isTrue);
+  });
+  test('askIntention round-trips', () async {
+    SharedPreferences.setMockInitialValues({});
+    await SettingsStore.save(Settings(askIntention: false));
+    expect((await SettingsStore.load()).askIntention, isFalse);
+  });
 }
