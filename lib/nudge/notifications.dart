@@ -11,6 +11,7 @@ NotificationDetails _details(String body) => NotificationDetails(
           importance: Importance.high,
           priority: Priority.high,
           color: const Color(0xFFFFA62B), // sodium amber
+          largeIcon: const DrawableResourceAndroidBitmap('cappy_peek'), // Cappy with a mug, painted by test/tool
           // Own group, so Android never bundles the nudge with the watcher notification; a tap on that
           // bundle opens Home instead of Breathing.
           groupKey: 'com.doomtrack.doomtrack.NUDGE',
